@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: adi-247-host
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python yash.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: AUTO_RESTART_PROCS
+        value: "1"
+      - key: KEEPALIVE_INTERVAL
+        value: "180"
+    disk:
+      name: adi-persistent-data
+      mountPath: /var/data
+      sizeGB: 1

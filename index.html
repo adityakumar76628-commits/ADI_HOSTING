@@ -1,0 +1,4176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ADI Hosting is a premium cloud hosting platform. Manage files, run Python scripts, host ZIP projects and operate your hosted process from one secure dashboard.">
+<meta name="theme-color" content="#080B16">
+<meta name="color-scheme" content="dark">
+<title>ADI Hosting · Premium Cloud Hosting Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080B16;
+  --sidebar: #0D1220;
+  --primary: #8257FF;
+  --secondary: #3987FF;
+  --success: #34D399;
+  --danger: #FF6B8A;
+  --text: #F1F4FF;
+  --muted: #98A1C4;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --grad: linear-gradient(135deg, #8257FF 0%, #3987FF 100%);
+  --radius-lg: 24px;
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.grow { flex: 1 1 auto; min-width: 0; }
+.mono { font-family: var(--mono); }
+.icon-slot { display: inline-grid; place-items: center; }
+.icon-slot svg { width: 18px; height: 18px; }
+.inline-link { color: #B5D6FF; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.hint { font-size: 13px; color: var(--muted); }
+.body-text { color: #C9CFE9; font-size: 14px; }
+.text-live { color: #8BF0C7; }
+.text-accent { color: #D7C8FF; }
+.text-danger { color: #FFB8C8; }
+.spaced { margin-top: 16px; }
+
+@keyframes aurora {
+  0% { transform: translate3d(-3%, -2%, 0) rotate(0deg); }
+  100% { transform: translate3d(3%, 3%, 0) rotate(4deg); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+.reveal { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Atmosphere ---------- */
+.aurora {
+  position: fixed;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 18% 18%, rgba(130, 87, 255, 0.34), transparent 70%),
+    radial-gradient(34% 40% at 84% 22%, rgba(57, 135, 255, 0.28), transparent 70%),
+    radial-gradient(46% 46% at 50% 100%, rgba(130, 87, 255, 0.16), transparent 70%);
+  filter: blur(30px);
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+
+/* ---------- Shared glass card ---------- */
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.015)), rgba(13, 18, 32, 0.62);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s;
+}
+@media (min-width: 768px) { .card { padding: 24px; } }
+.card:hover { border-color: var(--line-strong); }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.card-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: 600 14px/1.1 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+.btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+.btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(130, 87, 255, 0.55); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+.btn-primary {
+  border: 0;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 12px 28px -14px rgba(130, 87, 255, 0.95);
+}
+.btn-primary:hover { filter: brightness(1.08); background: var(--grad); border: 0; }
+.btn-danger {
+  color: #FFD3DE;
+  border-color: rgba(255, 107, 138, 0.45);
+  background: rgba(255, 107, 138, 0.1);
+}
+.btn-danger:hover { border-color: var(--danger); background: rgba(255, 107, 138, 0.2); }
+.btn-ghost { background: transparent; }
+.btn-sm { min-height: 36px; padding: 7px 12px; font-size: 13px; border-radius: 12px; }
+.btn-lg { min-height: 52px; padding: 14px 22px; font-size: 15px; border-radius: 16px; }
+.btn-icon { width: 44px; padding: 0; }
+.btn-sm.btn-icon { width: 36px; min-height: 36px; }
+.btn.is-on { border-color: var(--primary); background: rgba(130, 87, 255, 0.22); color: #EDE5FF; }
+.btn.is-busy { position: relative; }
+.btn.is-busy > * { visibility: hidden; }
+.btn.is-busy::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn-block { width: 100%; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.icon-btn {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+.icon-btn svg { width: 19px; height: 19px; }
+.icon-btn:hover { border-color: rgba(130, 87, 255, 0.55); background: rgba(255, 255, 255, 0.07); }
+.link-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #C4B4FF;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font: 600 12px/1.2 var(--sans);
+  white-space: nowrap;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.badge.plain::before { display: none; }
+.badge.live { color: #8BF0C7; border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.12); }
+.badge.live::before { animation: ping 1.8s infinite; }
+.badge.danger { color: #FFB8C8; border-color: rgba(255, 107, 138, 0.45); background: rgba(255, 107, 138, 0.1); }
+.badge.purple { color: #DCCFFF; border-color: rgba(130, 87, 255, 0.5); background: rgba(130, 87, 255, 0.16); }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* ---------- Forms (auth and settings) ---------- */
+.auth-form, .form-grid { display: grid; gap: 16px; }
+.auth-form { margin-top: 22px; }
+.field { display: grid; gap: 6px; }
+.label { font-size: 13.5px; font-weight: 600; color: #DDE3FA; }
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(8, 11, 22, 0.6);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder { color: #5F6990; }
+.input:focus { border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(57, 135, 255, 0.18); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.input.mono { font-family: var(--mono); font-size: 14px; }
+.input-group { position: relative; display: flex; align-items: center; }
+.input-group .input { padding-right: 54px; }
+.input-group .pw-toggle {
+  position: absolute;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 11px;
+}
+.field-error { font-size: 13px; color: #FFB8C8; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); cursor: pointer; }
+.check input { accent-color: #8257FF; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+.form-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.form-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
+.strength-track { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.strength-fill { height: 100%; width: 0; background: var(--grad); transition: width 0.35s, background 0.35s; }
+.strength-label { font-size: 12.5px; color: var(--muted); }
+
+.search { position: relative; flex: 1 1 200px; min-width: 0; }
+.search .input { padding-left: 42px; min-height: 44px; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); display: grid; pointer-events: none; }
+.search-icon svg { width: 18px; height: 18px; }
+.select {
+  min-height: 44px;
+  padding: 10px 36px 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(8, 11, 22, 0.6);
+  color: var(--text);
+  font: 500 14px var(--sans);
+}
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+
+/* ---------- Landing page ---------- */
+.landing { position: relative; min-height: 100dvh; overflow: hidden; }
+.lp-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 4vw, 48px);
+}
+.lp-nav { display: flex; gap: 22px; color: var(--muted); font-weight: 500; font-size: 14px; }
+.lp-nav a { text-decoration: none; }
+.lp-nav a:hover { color: var(--text); }
+.lp-cta { display: flex; gap: 10px; margin-left: auto; }
+@media (max-width: 767px) { .lp-nav { display: none; } }
+.lp-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 96px) clamp(16px, 4vw, 48px) 0;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #B9A8FF;
+  margin-bottom: 6px;
+}
+.hero { display: grid; gap: 44px; align-items: center; }
+@media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
+.hero-title {
+  font-size: clamp(34px, 5.4vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-top: 12px;
+  text-wrap: balance;
+}
+.gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-sub { margin-top: 18px; color: var(--muted); font-size: 17px; max-width: 54ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-art { position: relative; min-height: 340px; }
+.rack { position: absolute; left: 6%; right: 16%; top: 0; display: grid; gap: 12px; }
+.rack-unit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 68px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.led { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; animation: blink 2.4s infinite; }
+.led.green { background: var(--success); box-shadow: 0 0 10px var(--success); }
+.led.blue { background: var(--secondary); box-shadow: 0 0 10px var(--secondary); animation-delay: 0.6s; }
+.led.purple { background: var(--primary); box-shadow: 0 0 10px var(--primary); animation-delay: 1.2s; }
+.rack-vents {
+  margin-left: auto;
+  flex: 1;
+  max-width: 170px;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 6px, transparent 6px 12px);
+}
+.hero-term {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(310px, 86%);
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(8, 11, 22, 0.92);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font: 500 13px/1.8 var(--mono);
+  color: #C9D1F2;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-term p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.term-ok { color: #8BF0C7; }
+.term-prompt { color: #7DB8FF; margin-right: 6px; }
+.feature-grid { display: grid; gap: 16px; margin-top: 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.feature-card { padding: 24px; }
+.feature-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  background: rgba(130, 87, 255, 0.16);
+  color: #CDBBFF;
+}
+.feature-icon.blue { background: rgba(57, 135, 255, 0.16); color: #A9CBFF; }
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.feature-card p { color: var(--muted); font-size: 14.5px; }
+.plan-grid { display: grid; gap: 16px; margin-top: 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plan { display: flex; flex-direction: column; gap: 18px; }
+.plan.featured { border-color: rgba(130, 87, 255, 0.6); }
+.plan-price { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.plan-price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: #D5DBF5; font-size: 14.5px; }
+.check-list li { display: flex; gap: 10px; align-items: flex-start; }
+.check-list svg { width: 18px; height: 18px; color: var(--success); flex-shrink: 0; margin-top: 3px; }
+.plan .btn { margin-top: auto; }
+.lp-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 64px;
+  padding: 26px clamp(16px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Brand ---------- */
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; padding: 4px 6px; }
+.brand-mark-slot { display: block; width: 38px; height: 38px; flex-shrink: 0; }
+.brand-mark-slot svg { display: block; width: 100%; height: 100%; }
+.brand-name { font-weight: 800; letter-spacing: 0.16em; font-size: 16px; line-height: 1.1; }
+.brand-tag { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+
+/* ---------- Auth ---------- */
+.auth { position: relative; z-index: 1; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .auth { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.auth-brand {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(130, 87, 255, 0.14), rgba(57, 135, 255, 0.04) 60%, transparent);
+}
+@media (min-width: 960px) { .auth-brand { display: flex; } }
+.auth-brand-copy h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-top: 14px; text-wrap: balance; }
+.auth-brand-copy > p { color: var(--muted); margin-top: 14px; max-width: 46ch; }
+.auth-points { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; color: #D5DBF5; }
+.auth-points li { display: flex; gap: 12px; align-items: flex-start; }
+.auth-points .icon-slot {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(130, 87, 255, 0.16);
+  color: #CDBBFF;
+  flex-shrink: 0;
+}
+.auth-points .icon-slot svg { width: 17px; height: 17px; }
+.auth-art { position: relative; height: 220px; }
+.auth-art .rack { left: 0; right: 24%; }
+.auth-art .hero-term { width: min(260px, 80%); }
+.back-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.back-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.back-link svg { width: 17px; height: 17px; }
+.auth-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  padding: clamp(20px, 5vw, 56px) 16px;
+}
+.auth-panel .back-link { display: inline-flex; margin: 0 auto 16px; }
+@media (min-width: 960px) { .auth-panel .back-link { display: none; } }
+.auth-card { width: min(440px, 100%); margin: 0 auto; padding: clamp(22px, 4vw, 36px); }
+.auth-title { font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin-top: 18px; }
+.auth-title:focus { outline: none; }
+.auth-sub { color: var(--muted); margin-top: 6px; }
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+.auth-tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.auth-tabs button[aria-selected="true"] {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(130, 87, 255, 0.9);
+}
+.auth-message {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  background: rgba(57, 135, 255, 0.12);
+  border: 1px solid rgba(57, 135, 255, 0.35);
+}
+.auth-message.error { background: rgba(255, 107, 138, 0.1); border-color: rgba(255, 107, 138, 0.4); color: #FFD0DC; }
+.auth-foot { margin-top: 22px; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* ---------- Dashboard shell ---------- */
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: 272px;
+  max-width: 86vw;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 14px 16px;
+  overflow-y: auto;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  transform: translateX(-102%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sidebar.open { transform: none; }
+.sidebar-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; }
+.sidebar-head .brand { flex: 1; }
+.collapse-btn { display: none; }
+
+@media (min-width: 1024px) {
+  .app { grid-template-columns: 264px minmax(0, 1fr); transition: grid-template-columns 0.3s; }
+  .app.collapsed { grid-template-columns: 84px minmax(0, 1fr); }
+  .sidebar { position: sticky; top: 0; height: 100dvh; width: auto; max-width: none; transform: none; }
+  .collapse-btn { display: inline-grid; }
+  .app.collapsed .sidebar { overflow: hidden; padding-inline: 10px; }
+  .app.collapsed .sidebar-head { flex-direction: column; }
+  .app.collapsed .sidebar-head .brand { display: none; }
+  .app.collapsed .brand-text,
+  .app.collapsed .nav-group,
+  .app.collapsed .nav-label,
+  .app.collapsed .nav-count,
+  .app.collapsed .user-meta,
+  .app.collapsed .conn-text,
+  .app.collapsed #logoutBtn { display: none; }
+  .app.collapsed .nav-link { justify-content: center; padding: 11px; }
+  .app.collapsed .user-chip { justify-content: center; padding: 10px 6px; }
+  .app.collapsed .conn { justify-content: center; }
+}
+
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-group {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6E7799;
+  padding: 16px 12px 6px;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+.nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.nav-link[aria-current="page"] {
+  color: var(--text);
+  background: linear-gradient(90deg, rgba(130, 87, 255, 0.28), rgba(57, 135, 255, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(130, 87, 255, 0.38);
+}
+.nav-link[aria-current="page"] svg { color: #CDBBFF; }
+.nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-count {
+  margin-left: auto;
+  font: 600 11px/1 var(--mono);
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(57, 135, 255, 0.2);
+  color: #B5D6FF;
+}
+
+.sidebar-foot { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 12px; }
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--grad);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.user-meta { min-width: 0; flex: 1; }
+.user-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-email { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); padding: 0 6px; }
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.conn.is-live .conn-dot { background: var(--success); animation: ping 2s infinite; }
+.conn.is-down .conn-dot { background: var(--danger); }
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(3, 4, 10, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.scrim.show { opacity: 1; pointer-events: auto; }
+@media (min-width: 1024px) { .scrim { display: none; } }
+
+.shell-main { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px;
+  background: rgba(8, 11, 22, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 768px) { .topbar { padding: 12px 32px; } }
+.topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-section { color: var(--muted); font-weight: 500; }
+.topbar-sep { color: #4A5278; }
+@media (max-width: 559px) { .topbar-section, .topbar-sep { display: none; } }
+.menu-btn { display: inline-grid; }
+@media (min-width: 1024px) { .menu-btn { display: none; } }
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  height: 2px;
+  width: 40%;
+  background: var(--grad);
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.progress.active { opacity: 1; animation: sweep 1.1s ease-in-out infinite; }
+
+.content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 120px;
+}
+@media (min-width: 768px) { .content { padding: 28px 32px 64px; } }
+@media (min-width: 1024px) { .content { padding-bottom: 64px; } }
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(13, 18, 32, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) { .bottom-nav { display: none; } }
+.bn-link, .bn-more {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  border-radius: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11.5px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.bn-link svg, .bn-more svg { width: 20px; height: 20px; }
+.bn-link[aria-current="page"] { color: var(--text); background: rgba(130, 87, 255, 0.2); }
+.bn-link[aria-current="page"] svg { color: #CDBBFF; }
+
+/* ---------- Page header and layout ---------- */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.page-heading { min-width: 0; }
+.page-title { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.page-title:focus { outline: none; }
+.page-sub { color: var(--muted); margin-top: 6px; max-width: 62ch; }
+
+.grid { display: grid; gap: 16px; }
+.stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cols-2 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cols-main { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .cols-main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); } }
+.cols-files { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .cols-files { grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr); align-items: start; } }
+.cols-runner { grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { .cols-runner { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); } }
+
+/* ---------- Stat cards and gauges ---------- */
+.stat { display: flex; flex-direction: column; gap: 14px; }
+.stat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stat-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(130, 87, 255, 0.16);
+  color: #CDBBFF;
+}
+.stat-icon svg { width: 18px; height: 18px; }
+.stat-body { display: flex; align-items: center; gap: 16px; min-height: 88px; }
+.stat-value { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat-meta { font-size: 12.5px; color: var(--muted); margin-top: -4px; }
+
+.gauge { position: relative; width: 88px; height: 88px; flex-shrink: 0; display: grid; place-items: center; }
+.gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge-track { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 7; }
+.gauge-value {
+  fill: none;
+  stroke: url(#gaugeGrad);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gauge-text { font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+.gauge.gauge-empty { border: 1px dashed var(--line-strong); border-radius: 50%; }
+.gauge.gauge-empty .gauge-text { color: var(--muted); font-size: 15px; }
+
+.spark-block + .spark-block { margin-top: 18px; }
+.spark-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.spark-head strong { color: var(--text); font: 700 14px var(--mono); }
+.spark { width: 100%; height: 84px; display: block; }
+.spark-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.spark-line.cpu { stroke: #8257FF; }
+.spark-line.mem { stroke: #3987FF; }
+.spark-area.cpu { fill: rgba(130, 87, 255, 0.14); }
+.spark-area.mem { fill: rgba(57, 135, 255, 0.14); }
+
+.quick-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font: 600 14px/1.25 var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.quick:hover { border-color: rgba(130, 87, 255, 0.5); background: rgba(130, 87, 255, 0.1); }
+.quick-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(57, 135, 255, 0.14);
+  color: #A9CBFF;
+}
+.quick-icon svg { width: 18px; height: 18px; }
+
+/* ---------- Items and lists ---------- */
+.list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s, background 0.2s;
+}
+.item:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.05); }
+.item-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(57, 135, 255, 0.14);
+  color: #A9CBFF;
+}
+.item-icon svg { width: 20px; height: 20px; }
+.item-icon.py { background: rgba(130, 87, 255, 0.16); color: #D7C8FF; }
+.item-icon.zip { background: rgba(57, 135, 255, 0.16); color: #A9CBFF; }
+.item-icon.bot { background: rgba(52, 211, 153, 0.14); color: #8BF0C7; }
+.item-icon.file { background: rgba(255, 255, 255, 0.05); color: #C7CEEA; }
+.item-icon.muted { background: rgba(255, 255, 255, 0.05); color: var(--muted); }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-meta {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+@media (max-width: 560px) {
+  .item { flex-wrap: wrap; }
+  .item-actions { width: 100%; justify-content: flex-start; }
+}
+
+.menu-wrap { position: relative; }
+/* The .menu display:grid rule must not override the browser's hidden attribute. */
+.menu[hidden] { display: none !important; }
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 25;
+  min-width: 200px;
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  border-radius: 16px;
+  background: rgba(13, 18, 32, 0.97);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.menu.menu-portal {
+  position: fixed;
+  right: auto;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: max-content;
+  min-width: min(220px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(360px, calc(100dvh - 150px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.menu-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px/1.2 var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-item svg { width: 17px; height: 17px; color: var(--muted); flex-shrink: 0; }
+.menu-item:hover, .menu-item:focus-visible { background: rgba(255, 255, 255, 0.07); outline: none; }
+.menu-item.danger, .menu-item.danger svg { color: #FFB8C8; }
+
+.kv { display: grid; gap: 12px; margin: 0; }
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.kv-row dt { color: var(--muted); font-size: 14px; }
+.kv-row dd { margin: 0; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+
+.feed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+}
+.feed-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 110px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+}
+.feed-item time { font: 500 11.5px/1.4 var(--mono); color: var(--muted); }
+.feed-tag { font: 600 11.5px/1.4 var(--mono); color: #C9B8FF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-text { overflow-wrap: anywhere; color: #D7DCF5; }
+.feed-item.err .feed-text { color: #FFB8C8; }
+.feed-item.cmd .feed-text { color: #7DD3FC; }
+@media (max-width: 560px) {
+  .feed-item { grid-template-columns: auto minmax(0, 1fr); }
+  .feed-tag { grid-column: 2; }
+}
+
+/* ---------- Consoles ---------- */
+.console {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(4, 6, 14, 0.86);
+  border: 1px solid var(--line);
+}
+.console-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+.console-title { font: 600 13px var(--mono); color: var(--muted); }
+.console-body {
+  position: relative;
+  height: min(52vh, 520px);
+  min-height: 260px;
+  overflow: auto;
+  padding: 14px 16px;
+  font: 400 13px/1.65 var(--mono);
+  color: #BCC6EA;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.console-tall .console-body { height: min(64vh, 620px); }
+.console-body[data-empty="true"]::before {
+  content: attr(data-placeholder);
+  display: block;
+  color: var(--muted);
+}
+.log-line { white-space: pre-wrap; word-break: break-word; margin: 0 0 2px; }
+.log-line.cmd { color: #7DD3FC; font-weight: 500; }
+.log-line.sys { color: #C9B8FF; }
+.log-line.err { color: #FFB8C8; }
+.log-line.info { color: var(--muted); }
+.log-line.proc { color: #E4E9FF; }
+.log-tag { color: #B9A4FF; margin-right: 8px; }
+.log-partial { color: #E4E9FF; opacity: 0.75; white-space: pre-wrap; word-break: break-word; }
+.log-partial:empty { display: none; }
+.jump-latest { position: absolute; right: 14px; bottom: 14px; z-index: 2; box-shadow: var(--shadow); }
+.cmd-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.prompt { font: 600 15px var(--mono); color: var(--secondary); }
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: 400 16px var(--mono);
+}
+.cmd-input:disabled { opacity: 0.5; }
+.cmd-input::placeholder { color: #5F6990; }
+.quick-cmds { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-top: 1px solid var(--line); }
+.chip {
+  appearance: none;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font: 500 12.5px var(--mono);
+  cursor: pointer;
+}
+.chip:hover { color: var(--text); border-color: rgba(130, 87, 255, 0.5); }
+
+.run-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.run-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font: 600 12.5px var(--sans);
+  cursor: pointer;
+}
+.run-tab span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.run-tab[aria-pressed="true"] { color: var(--text); border-color: rgba(130, 87, 255, 0.6); background: rgba(130, 87, 255, 0.18); }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.status-dot.on { background: var(--success); box-shadow: 0 0 10px var(--success); }
+
+/* ---------- Upload ---------- */
+.dropzone {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 18px;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(130, 87, 255, 0.5);
+  background: rgba(130, 87, 255, 0.06);
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.dropzone:hover, .dropzone.dragover { border-color: var(--secondary); background: rgba(57, 135, 255, 0.1); }
+.dropzone.dragover { transform: scale(1.01); }
+.dropzone-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--grad);
+  color: #fff;
+}
+.dropzone-icon svg { width: 24px; height: 24px; }
+.dropzone-title { font-weight: 650; }
+.upload-tray { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.upload-row { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); }
+.upload-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; margin-bottom: 8px; }
+.upload-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.upload-state { color: var(--muted); white-space: nowrap; }
+.upload-row.done .upload-state { color: #8BF0C7; }
+.upload-row.failed .upload-state { color: #FFB8C8; }
+.bar-track { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: var(--grad); transition: width 0.25s; }
+
+/* ---------- Empty, skeleton, notices ---------- */
+.empty { text-align: center; padding: 32px 16px; color: var(--muted); }
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  padding: 12px;
+  display: block;
+  box-sizing: content-box;
+  border-radius: 16px;
+  background: rgba(130, 87, 255, 0.12);
+  color: #B9A8FF;
+}
+.empty-title { color: var(--text); font-weight: 650; margin-bottom: 4px; }
+.empty-text { font-size: 14px; }
+.empty .btn { margin-top: 14px; }
+.skeleton {
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  background: rgba(57, 135, 255, 0.1);
+  border: 1px solid rgba(57, 135, 255, 0.3);
+  color: #D2E3FF;
+}
+.notice svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+.notice.danger { background: rgba(255, 107, 138, 0.1); border-color: rgba(255, 107, 138, 0.35); color: #FFD0DC; }
+.notice p + p { margin-top: 4px; }
+
+.pref-list { display: grid; gap: 16px; }
+.pref-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.pref-title { font-weight: 600; }
+.switch {
+  appearance: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.switch[aria-checked="true"] { background: var(--grad); border-color: transparent; }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+.default-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.default-row .item-main { min-width: 180px; }
+
+/* ---------- Toasts and dialogs ---------- */
+.toasts {
+  position: fixed;
+  z-index: 200;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+@media (max-width: 1023px) { .toasts { bottom: 96px; } }
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 18px;
+  background: rgba(13, 18, 32, 0.97);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.toast.leaving { opacity: 0; transform: translateY(8px); transition: opacity 0.25s, transform 0.25s; }
+.toast-icon { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+.toast.success .toast-icon { color: var(--success); }
+.toast.error .toast-icon { color: var(--danger); }
+.toast.info .toast-icon { color: var(--secondary); }
+.toast-msg { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.toast .icon-btn { width: 30px; height: 30px; border-radius: 10px; }
+.toast .icon-btn svg { width: 15px; height: 15px; }
+
+dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+}
+dialog.dialog-wide { width: min(860px, calc(100vw - 24px)); }
+dialog::backdrop { background: rgba(3, 4, 10, 0.7); backdrop-filter: blur(4px); }
+.dialog-card {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(13, 18, 32, 0.98);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.dialog-head { display: flex; align-items: center; gap: 12px; }
+.dialog-title { font-size: 18px; font-weight: 700; }
+.dialog-text { color: var(--muted); margin-top: 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.code-view {
+  margin: 16px 0 0;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(4, 6, 14, 0.9);
+  border: 1px solid var(--line);
+  font: 500 12.5px/1.65 var(--mono);
+  color: #C9D1F2;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Responsive refinements ---------- */
+@media (max-width: 560px) {
+  .auth-card { padding: 22px; }
+  .quick-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8257FF"/>
+      <stop offset="1" stop-color="#3987FF"/>
+    </linearGradient>
+  </defs>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"></div>
+
+<div class="landing" id="landing">
+  <header class="lp-header">
+    <a class="brand" href="#top" aria-label="ADI Hosting home">
+      <span class="brand-mark-slot" data-brand-mark aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name" style="display:block">ADI</span>
+        <span class="brand-tag">Premium Cloud Hosting</span>
+      </span>
+    </a>
+    <nav class="lp-nav" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="lp-cta">
+      <button type="button" class="btn btn-ghost" data-action="open-auth" data-tab="login">Sign in</button>
+      <button type="button" class="btn btn-primary" data-action="open-auth" data-tab="signup">Create account</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="lp-section hero reveal" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Premium cloud hosting</p>
+        <h1 class="hero-title" id="hero-title">Host your Python scripts and ZIP projects in <span class="gradient-text">one secure place</span>.</h1>
+        <p class="hero-sub">Every account gets a private workspace with a file manager, a live terminal and process control. Your files and processes stay yours.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-action="open-auth" data-tab="signup">Start hosting</button>
+          <button type="button" class="btn btn-lg" data-action="open-auth" data-tab="login">Sign in</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="rack">
+          <div class="rack-unit"><span class="led green"></span><span class="led blue"></span><span class="led purple"></span><span class="rack-vents"></span></div>
+          <div class="rack-unit"><span class="led blue"></span><span class="led green"></span><span class="led purple"></span><span class="rack-vents"></span></div>
+          <div class="rack-unit"><span class="led purple"></span><span class="led green"></span><span class="led blue"></span><span class="rack-vents"></span></div>
+        </div>
+        <div class="hero-term">
+          <p><span class="term-prompt">$</span>python bot.py</p>
+          <p class="term-ok">hosted process is online</p>
+          <p><span class="term-prompt">$</span>host my-project.zip</p>
+          <p class="term-ok">Project is running</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="features" aria-labelledby="features-title">
+      <p class="eyebrow">Features</p>
+      <h2 class="hero-title" id="features-title" style="font-size:clamp(26px,3.6vw,38px);margin-top:4px">Everything you need to run it, in one dashboard</h2>
+      <div class="feature-grid">
+        <article class="card feature-card reveal" style="--d:0">
+          <div class="feature-icon" data-feature-icon="folder"></div>
+          <h3>File Manager</h3>
+          <p>Upload, preview, download and delete files. Search and sort your storage, and see file types at a glance.</p>
+        </article>
+        <article class="card feature-card reveal" style="--d:1">
+          <div class="feature-icon blue" data-feature-icon="play"></div>
+          <h3>Python Script Runner</h3>
+          <p>Run saved .py files, watch output stream in live, and answer input prompts from the same screen.</p>
+        </article>
+        <article class="card feature-card reveal" style="--d:2">
+          <div class="feature-icon" data-feature-icon="terminal"></div>
+          <h3>Live Terminal</h3>
+          <p>A command console with history, auto-scroll and quick commands for scripts, processes and projects.</p>
+        </article>
+        <article class="card feature-card reveal" style="--d:3">
+          <div class="feature-icon blue" data-feature-icon="package"></div>
+          <h3>ZIP Project Hosting</h3>
+          <p>Upload a project as a ZIP. ADI extracts it, installs requirements and starts the entry file.</p>
+        </article>
+        <article class="card feature-card reveal" style="--d:4">
+          <div class="feature-icon" data-feature-icon="activity"></div>
+          <h3>Process Manager</h3>
+          <p>See every running script and project with start, stop and restart controls and exit codes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lp-section" id="pricing" aria-labelledby="pricing-title">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="hero-title" id="pricing-title" style="font-size:clamp(26px,3.6vw,38px);margin-top:4px">Simple plans for personal hosting</h2>
+      <div class="plan-grid">
+        <article class="card plan featured reveal" style="--d:0">
+          <div>
+            <p class="eyebrow">Personal</p>
+            <p class="plan-price">Free</p>
+            <p class="hint" style="margin-top:8px">For your scripts and projects.</p>
+          </div>
+          <ul class="check-list">
+            <li><span class="icon-slot" data-icon="check"></span>Private file storage, up to 50 MB per upload</li>
+            <li><span class="icon-slot" data-icon="check"></span>Python script runner and live terminal</li>
+            <li><span class="icon-slot" data-icon="check"></span>ZIP project hosting with requirements install</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" data-action="open-auth" data-tab="signup">Create free account</button>
+        </article>
+        <article class="card plan reveal" style="--d:1">
+          <div>
+            <p class="eyebrow">Custom</p>
+            <p class="plan-price">Arranged with your admin</p>
+            <p class="hint" style="margin-top:8px">For teams that need different limits or onboarding.</p>
+          </div>
+          <ul class="check-list">
+            <li><span class="icon-slot" data-icon="check"></span>Everything in Personal</li>
+            <li><span class="icon-slot" data-icon="check"></span>Limits agreed with the server administrator</li>
+            <li><span class="icon-slot" data-icon="check"></span>Each member keeps a separate workspace</li>
+          </ul>
+          <button type="button" class="btn btn-block" data-action="open-auth" data-tab="signup">Create account</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">ADI Hosting · Premium Cloud Hosting Platform</footer>
+</div>
+
+<main class="auth" id="authView" hidden>
+  <aside class="auth-brand" aria-label="About ADI Hosting">
+    <div>
+      <a class="brand" href="#top" data-action="back-home" aria-label="Back to ADI Hosting home">
+        <span class="brand-mark-slot" data-brand-mark aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" style="display:block">ADI</span>
+          <span class="brand-tag">Premium Cloud Hosting</span>
+        </span>
+      </a>
+    </div>
+    <div class="auth-brand-copy">
+      <p class="eyebrow">Secure workspace</p>
+      <h2>Your scripts and projects, behind one secure login.</h2>
+      <p>Each account gets its own files and processes. Nothing is shared between accounts.</p>
+      <ul class="auth-points">
+        <li><span class="icon-slot" data-icon="lock"></span><span>Passwords are hashed on the server and never stored in plain text.</span></li>
+        <li><span class="icon-slot" data-icon="shield"></span><span>Sessions use secure HttpOnly cookies with CSRF protection.</span></li>
+        <li><span class="icon-slot" data-icon="server"></span><span>Your files and processes are isolated from every other account.</span></li>
+      </ul>
+    </div>
+    <div class="auth-art" aria-hidden="true">
+      <div class="rack">
+        <div class="rack-unit"><span class="led green"></span><span class="led blue"></span><span class="led purple"></span><span class="rack-vents"></span></div>
+        <div class="rack-unit"><span class="led blue"></span><span class="led green"></span><span class="led purple"></span><span class="rack-vents"></span></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="auth-panel" aria-label="Account access">
+    <div class="auth-card card reveal">
+      <button type="button" class="back-link" data-action="back-home"><span class="icon-slot" data-icon="arrow-left"></span>Back to home</button>
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Account access">
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login" data-action="auth-tab" data-tab="login">Sign in</button>
+        <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="panel-signup" data-action="auth-tab" data-tab="signup">Create account</button>
+      </div>
+      <h1 class="auth-title" id="authTitle" tabindex="-1">Welcome back</h1>
+      <p class="auth-sub" id="authSub">Sign in to manage your files and projects.</p>
+      <div class="auth-message" id="authMessage" role="status" hidden></div>
+
+      <form class="auth-form" id="panel-login" data-form="login" novalidate>
+        <div class="field">
+          <label class="label" for="loginIdentifier">Email or username</label>
+          <input id="loginIdentifier" name="identifier" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label class="label" for="loginPassword">Password</label>
+          <div class="input-group">
+            <input id="loginPassword" name="password" class="input" type="password" autocomplete="current-password" required>
+            <button type="button" class="btn btn-ghost pw-toggle" data-action="toggle-password" data-target="loginPassword" aria-pressed="false" aria-label="Show password" title="Show password"><span class="icon-slot" data-icon="eye"></span></button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="check"><input id="loginRemember" name="remember" type="checkbox"><span>Remember me for 30 days</span></label>
+          <button type="button" class="link-btn" data-action="auth-tab" data-tab="forgot">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit>Sign in</button>
+      </form>
+
+      <form class="auth-form" id="panel-signup" data-form="signup" novalidate hidden>
+        <div class="field">
+          <label class="label" for="signupName">Full name</label>
+          <input id="signupName" name="fullName" class="input" type="text" maxlength="80" autocomplete="name" required>
+          <p class="field-error" data-error="fullName" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="signupUsername">Username</label>
+          <input id="signupUsername" name="username" class="input" type="text" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="usernameHint" required>
+          <p class="hint" id="usernameHint">3 to 24 characters. Start with a letter.</p>
+          <p class="field-error" data-error="username" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="signupEmail">Email address</label>
+          <input id="signupEmail" name="email" class="input" type="email" maxlength="254" autocomplete="email" autocapitalize="none" required>
+          <p class="field-error" data-error="email" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="signupPassword">Password</label>
+          <div class="input-group">
+            <input id="signupPassword" name="password" class="input" type="password" maxlength="128" autocomplete="new-password" aria-describedby="strengthLabel" required>
+            <button type="button" class="btn btn-ghost pw-toggle" data-action="toggle-password" data-target="signupPassword" aria-pressed="false" aria-label="Show password" title="Show password"><span class="icon-slot" data-icon="eye"></span></button>
+          </div>
+          <div class="strength-track" aria-hidden="true"><div class="strength-fill" id="strengthFill"></div></div>
+          <p class="strength-label" id="strengthLabel" aria-live="polite">Use 8+ characters with letters and numbers.</p>
+          <p class="field-error" data-error="password" hidden></p>
+        </div>
+        <div class="field">
+          <label class="label" for="signupConfirm">Confirm password</label>
+          <div class="input-group">
+            <input id="signupConfirm" name="confirmPassword" class="input" type="password" maxlength="128" autocomplete="new-password" required>
+            <button type="button" class="btn btn-ghost pw-toggle" data-action="toggle-password" data-target="signupConfirm" aria-pressed="false" aria-label="Show password" title="Show password"><span class="icon-slot" data-icon="eye"></span></button>
+          </div>
+          <p class="field-error" data-error="confirmPassword" hidden></p>
+        </div>
+        <div class="field">
+          <label class="check"><input id="signupTerms" name="terms" type="checkbox" aria-describedby="termsError"><span>I agree to the terms and conditions of ADI Hosting.</span></label>
+          <p class="field-error" id="termsError" data-error="terms" hidden></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit>Create account</button>
+      </form>
+
+      <form class="auth-form" id="panel-forgot" data-form="forgot" novalidate hidden>
+        <div class="field">
+          <label class="label" for="forgotIdentifier">Email or username</label>
+          <input id="forgotIdentifier" name="identifier" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit>Send reset code</button>
+        <div class="auth-foot"><button type="button" class="link-btn" data-action="auth-tab" data-tab="login">Back to sign in</button></div>
+      </form>
+
+      <form class="auth-form" id="panel-reset" data-form="reset" novalidate hidden>
+        <div class="field">
+          <label class="label" for="resetIdentifier">Email or username</label>
+          <input id="resetIdentifier" name="identifier" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label class="label" for="resetCode">Reset code</label>
+          <input id="resetCode" name="code" class="input mono" type="text" autocomplete="one-time-code" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label class="label" for="resetPassword">New password</label>
+          <div class="input-group">
+            <input id="resetPassword" name="password" class="input" type="password" maxlength="128" autocomplete="new-password" required>
+            <button type="button" class="btn btn-ghost pw-toggle" data-action="toggle-password" data-target="resetPassword" aria-pressed="false" aria-label="Show password" title="Show password"><span class="icon-slot" data-icon="eye"></span></button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="resetConfirm">Confirm new password</label>
+          <input id="resetConfirm" name="confirmPassword" class="input" type="password" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit>Reset password</button>
+        <div class="auth-foot"><button type="button" class="link-btn" data-action="auth-tab" data-tab="login">Back to sign in</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="app" id="appShell" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-head">
+      <a class="brand" href="#overview" aria-label="ADI Hosting overview">
+        <span class="brand-mark-slot" data-brand-mark aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" style="display:block">ADI</span>
+          <span class="brand-tag">Hosting Platform</span>
+        </span>
+      </a>
+      <button type="button" class="icon-btn collapse-btn" id="collapseBtn" data-action="toggle-collapse" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><span class="icon-slot" data-icon="chevrons-left"></span></button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Dashboard sections"></nav>
+    <div class="sidebar-foot">
+      <div class="user-chip" id="userChip" hidden>
+        <span class="user-avatar" id="userInitial" aria-hidden="true">Y</span>
+        <div class="user-meta">
+          <p class="user-name" id="userName"></p>
+          <p class="user-email" id="userEmail"></p>
+        </div>
+        <button type="button" class="icon-btn" id="logoutBtn" data-action="sign-out" aria-label="Sign out" title="Sign out"><span class="icon-slot" data-icon="log-out"></span></button>
+      </div>
+      <p class="conn" id="sideConn"><span class="conn-dot" aria-hidden="true"></span><span class="conn-text" id="sideConnText">Connecting…</span></p>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="shell-main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><span class="icon-slot" data-icon="menu"></span></button>
+      <div class="topbar-title">
+        <span class="topbar-section" id="topSection"></span>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <span id="topTitle">Overview</span>
+      </div>
+      <div class="grow"></div>
+      <span class="badge" id="connPill">Connecting</span>
+    </header>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <main id="main" class="content" tabindex="-1">
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <a class="bn-link" href="#overview" data-route="overview"><span class="icon-slot" data-icon="grid"></span><span>Home</span></a>
+    <a class="bn-link" href="#files" data-route="files"><span class="icon-slot" data-icon="folder"></span><span>Files</span></a>
+    <a class="bn-link" href="#runner" data-route="runner"><span class="icon-slot" data-icon="play"></span><span>Runner</span></a>
+    <a class="bn-link" href="#terminal" data-route="terminal"><span class="icon-slot" data-icon="terminal"></span><span>Terminal</span></a>
+    <button type="button" class="bn-more" data-action="open-menu" aria-controls="sidebar"><span class="icon-slot" data-icon="menu"></span><span>More</span></button>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <form class="dialog-card" method="dialog">
+      <h2 class="dialog-title" id="confirmTitle"></h2>
+      <p class="dialog-text" id="confirmText"></p>
+      <div class="dialog-actions">
+        <button type="submit" class="btn" value="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" value="ok" id="confirmOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="previewDialog" class="dialog-wide" aria-labelledby="previewTitle">
+    <form class="dialog-card" method="dialog">
+      <div class="dialog-head">
+        <h2 class="dialog-title grow" id="previewTitle"></h2>
+        <button type="submit" class="icon-btn" value="close" aria-label="Close preview" id="previewClose"><span class="icon-slot" data-icon="x"></span></button>
+      </div>
+      <pre class="code-view" id="previewBody"></pre>
+    </form>
+  </dialog>
+
+  <input type="file" id="fileInput" multiple hidden>
+  <input type="file" id="zipInput" accept=".zip,application/zip" hidden>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Constants ---------- */
+  const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+  const BOT_TOKEN_PATTERN = /^\d{6,}:[A-Za-z0-9_-]{20,}$/;
+  const POLL_INTERVAL_MS = 1200;
+  const POLL_HIDDEN_MS = 4000;
+  const LOG_LINE_LIMIT = 1500;
+  const DOM_LINE_LIMIT = 1200;
+  const FEED_LIMIT = 300;
+  const CMD_HISTORY_LIMIT = 200;
+  const HISTORY_LIMIT = 60;
+  const PREVIEW_LINE_LIMIT = 400;
+  const PREVIEW_BYTE_LIMIT = 2 * 1024 * 1024;
+  const SESSION_FREE_COMMANDS = ['help', 'start', 'restart', 'stop', 'clear'];
+  const KNOWN_COMMANDS = [
+    'help', 'run', 'python', 'python3', 'in', 'host', 'projects', 'ps', 'kill', 'default',
+    'autorun', 'start', 'stop', 'restart', 'clear', 'upload', 'ls', 'dir', 'cat', 'rm', 'echo',
+    'date', 'whoami', 'pwd', 'uname', 'neofetch'
+  ];
+  const QUICK_COMMANDS = ['help', 'ps', 'projects', 'ls', 'date'];
+  const HELP_LINES = [
+    'Commands:',
+    '  run <file.py>            run a saved Python script',
+    '  python <file.py>         same as run',
+    '  in [pid] <text>          send input to a running script',
+    '  host <project>           host a ZIP project',
+    '  projects                 list hosted ZIP projects',
+    '  ps                       list running processes',
+    '  kill [pid]               stop one process, or all scripts',
+    '  default [name|clear]     show, set or clear the default',
+    '  autorun on|off           auto-run uploads',
+    '  start | stop | restart   session control',
+    '  ls, cat <file>, rm <file>',
+    '  upload                   open the File Manager',
+    '  clear, echo, date, pwd, whoami, uname, neofetch, help'
+  ];
+
+  const ROUTES = [
+    { id: 'overview', label: 'Overview', section: 'Workspace', icon: 'grid' },
+    { id: 'files', label: 'File Manager', section: 'Workspace', icon: 'folder' },
+    { id: 'runner', label: 'Python Script Runner', section: 'Workspace', icon: 'play' },
+    { id: 'terminal', label: 'Live Terminal', section: 'Workspace', icon: 'terminal' },
+    { id: 'zip', label: 'ZIP Project Hosting', section: 'Hosting', icon: 'package' },
+    { id: 'processes', label: 'Running Processes', section: 'Hosting', icon: 'activity' },
+    { id: 'default', label: 'Default Project Manager', section: 'Hosting', icon: 'star' },
+    { id: 'account', label: 'Profile & Settings', section: 'Account', icon: 'sliders' }
+  ];
+
+  const ICON_PATHS = {
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    play: '<path d="M7 4.5v15l12-7.5z"/>',
+    terminal: '<path d="m5 8 4 4-4 4"/><path d="M12 17h7"/>',
+    package: '<path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    activity: '<path d="M3 12h4l2.5-6 5 12 2.5-6H21"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    bot: '<rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4v4M9 13.5h.01M15 13.5h.01M9 17h6"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
+    sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+    trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    more: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    send: '<path d="m22 2-11 11"/><path d="m22 2-7 20-4-9-9-4z"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    check: '<path d="m20 6-11 11-5-5"/>',
+    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+    power: '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    'hard-drive': '<path d="M22 12H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M6 16h.01M10 16h.01"/>',
+    memory: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V3M12 6V3M16 6V3M8 18v3M12 18v3M16 18v3"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    server: '<rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/>',
+    'log-out': '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+    'chevrons-left': '<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>',
+    'arrow-left': '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+    'arrow-down': '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+    sort: '<path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 18V4"/>',
+    zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'
+  };
+
+  const BRAND_MARK = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3 43 13.5v21L24 45 5 34.5v-21z" fill="url(#gaugeGrad)"/><path d="m16 17 8 9 8-9M24 26v10" fill="none" stroke="#F1F4FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const GAUGE_RADIUS = 34;
+  const GAUGE_LENGTH = 2 * Math.PI * GAUGE_RADIUS;
+
+  /* ---------- Small helpers ---------- */
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+  const enc = (value) => encodeURIComponent(value);
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const icon = (name, cls = '') => (
+    `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name] || ''}</svg>`
+  );
+  const fmtBytes = (n) => {
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    if (n < 1024 * 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    return `${(n / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+  };
+  const fmtClock = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const fmtUptime = (seconds) => {
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    if (days) return `${days}d ${hours}h`;
+    if (hours) return `${hours}h ${minutes}m`;
+    return `${minutes}m`;
+  };
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const kindOf = (name) => (/\.py$/.test(name) ? 'py' : /\.zip$/i.test(name) ? 'zip' : 'file');
+  const KIND_LABEL = { py: 'Python script', zip: 'ZIP project', file: 'File' };
+  const KIND_ICON = { py: 'file', zip: 'package', file: 'file' };
+  const badge = (text, tone = '') => `<span class="badge ${tone}">${esc(text)}</span>`;
+  const kvRow = (label, valueHtml) => `<div class="kv-row"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>`;
+  const skeletonRows = (count) => Array.from({ length: count }, () => '<div class="skeleton" aria-hidden="true"></div>').join('');
+  const emptyState = (iconName, title, text, actionHtml = '') => (
+    `<div class="empty">${icon(iconName, 'empty-icon')}<p class="empty-title">${esc(title)}</p><p class="empty-text">${esc(text)}</p>${actionHtml}</div>`
+  );
+  const slot = (root, name) => root.querySelector(`[data-slot="${name}"]`);
+  const paintSlot = (root, name, html) => {
+    const el = slot(root, name);
+    if (el) el.innerHTML = html;
+  };
+  const setControl = (el, disabled) => {
+    if (el && !el.classList.contains('is-busy')) el.disabled = disabled;
+  };
+  const gaugeHtml = (percent, label) => {
+    if (typeof percent !== 'number' || Number.isNaN(percent)) {
+      return `<div class="gauge gauge-empty" role="img" aria-label="${esc(label)} not available"><span class="gauge-text">—</span></div>`;
+    }
+    const value = clamp(percent, 0, 100);
+    const offset = (GAUGE_LENGTH * (1 - value / 100)).toFixed(2);
+    return `<div class="gauge" role="img" aria-label="${esc(label)} ${Math.round(value)} percent">
+      <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle class="gauge-track" cx="40" cy="40" r="${GAUGE_RADIUS}"/><circle class="gauge-value" cx="40" cy="40" r="${GAUGE_RADIUS}" stroke-dasharray="${GAUGE_LENGTH.toFixed(2)}" stroke-dashoffset="${offset}"/></svg>
+      <span class="gauge-text">${Math.round(value)}%</span>
+    </div>`;
+  };
+  const sparkHtml = (values, tone, label) => {
+    if (values.length < 2) return '<p class="hint">Collecting samples…</p>';
+    const width = 300;
+    const height = 84;
+    const step = width / (values.length - 1);
+    const line = values
+      .map((value, i) => `${(i * step).toFixed(1)},${(height - 6 - (clamp(value, 0, 100) / 100) * (height - 12)).toFixed(1)}`)
+      .join(' ');
+    return `<svg class="spark" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${esc(label)} over the last ${values.length} samples">
+      <polygon class="spark-area ${tone}" points="0,${height} ${line} ${width},${height}"/>
+      <polyline class="spark-line ${tone}" points="${line}"/>
+    </svg>`;
+  };
+
+  /* ---------- State ---------- */
+  const state = {
+    user: null,
+    csrf: null,
+    files: null,
+    projects: null,
+    defaultInfo: undefined,
+    bot: null,
+    procs: null,
+    system: null,
+    history: { cpu: [], memory: [] },
+    runs: new Map(),
+    feed: [],
+    selectedPid: null,
+    session: 'idle',
+    online: null,
+    latencyMs: null,
+    lastSync: null,
+    localOnly: false,
+    autoRun: true,
+    autoStart: true,
+    collapsed: false,
+    fileQuery: '',
+    fileSort: 'name',
+    work: 0,
+    pollTick: 0
+  };
+  const signatures = new Map();
+  const commandHistory = [];
+  let historyIndex = 0;
+  let activeView = null;
+  let activeRouteId = null;
+  let paintQueued = false;
+
+  /* ---------- Events and rendering ---------- */
+  function setIfChanged(key, value, evt) {
+    const sig = JSON.stringify(value);
+    if (signatures.get(key) === sig) return false;
+    signatures.set(key, sig);
+    state[key] = value;
+    notify(evt);
+    return true;
+  }
+
+  function notify(evt, payload) {
+    if (evt === 'list') updateNavBadges();
+    const view = activeView;
+    if (!view) return;
+    if (evt === 'runs') view.onRunOutput?.(payload);
+    else if (evt === 'feed') view.onFeed?.(payload);
+    else requestPaint();
+  }
+
+  function requestPaint() {
+    if (paintQueued) return;
+    paintQueued = true;
+    requestAnimationFrame(() => {
+      paintQueued = false;
+      activeView?.paint?.();
+    });
+  }
+
+  function updateNavBadges() {
+    const count = activeRuns().length;
+    const badgeEl = $('[data-nav-count="processes"]');
+    if (!badgeEl) return;
+    badgeEl.textContent = String(count);
+    badgeEl.hidden = count === 0;
+  }
+
+  function pushFeed(...items) {
+    const now = Date.now();
+    const entries = items.map((item) => ({ t: now, cls: 'sys', tag: '', text: '', ...item }));
+    state.feed.push(...entries);
+    if (state.feed.length > FEED_LIMIT) state.feed.splice(0, state.feed.length - FEED_LIMIT);
+    notify('feed', entries);
+  }
+
+  function pushSample(key, value) {
+    const list = state.history[key];
+    list.push(value);
+    if (list.length > HISTORY_LIMIT) list.splice(0, list.length - HISTORY_LIMIT);
+  }
+
+  /* ---------- API ---------- */
+  class ApiError extends Error {
+    constructor(status, message) {
+      super(message);
+      this.name = 'ApiError';
+      this.status = status;
+    }
+  }
+
+  async function api(path, { method = 'GET', body, quiet = false } = {}) {
+    const init = { method, cache: 'no-store', headers: {} };
+    if (method !== 'GET' && state.csrf) init.headers['X-CSRF-Token'] = state.csrf;
+    if (body !== undefined) {
+      init.headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(body);
+    }
+    if (!quiet) beginWork();
+    try {
+      let res;
+      try {
+        res = await fetch(path, init);
+      } catch {
+        throw new ApiError(0, 'Cannot reach the ADI server. Check that yash.py is still running.');
+      }
+      const data = await res.json().catch(() => null);
+      if (res.status === 401 && !path.startsWith('/api/auth/')) {
+        sessionExpired();
+        throw new ApiError(401, 'Your session has ended. Sign in again to continue.');
+      }
+      if (res.status === 403) state.localOnly = true;
+      else if (res.ok && method !== 'GET') state.localOnly = false;
+      if (!res.ok) {
+        const message = data?.error || `Request failed (HTTP ${res.status})`;
+        throw new ApiError(res.status, message);
+      }
+      return data;
+    } finally {
+      if (!quiet) endWork();
+    }
+  }
+
+  function beginWork() {
+    state.work += 1;
+    $('#progress').classList.add('active');
+  }
+
+  function endWork() {
+    state.work = Math.max(0, state.work - 1);
+    $('#progress').classList.toggle('active', state.work > 0);
+  }
+
+  function reportError(err) {
+    toast(err?.message || 'Something went wrong.', 'error');
+  }
+
+  function setBusy(el, busy) {
+    if (!el) return;
+    if (busy) {
+      el.dataset.wasDisabled = el.disabled ? '1' : '';
+      el.classList.add('is-busy');
+      el.disabled = true;
+      el.setAttribute('aria-busy', 'true');
+    } else {
+      el.classList.remove('is-busy');
+      el.disabled = el.dataset.wasDisabled === '1';
+      el.removeAttribute('aria-busy');
+      delete el.dataset.wasDisabled;
+      requestPaint();
+    }
+  }
+
+  async function runAction(el, fn) {
+    setBusy(el, true);
+    try {
+      await fn();
+    } catch (err) {
+      reportError(err);
+    } finally {
+      setBusy(el, false);
+    }
+  }
+
+  /* ---------- Toasts and dialogs ---------- */
+  function toast(message, tone = 'info') {
+    const box = $('#toasts');
+    const el = document.createElement('div');
+    el.className = `toast ${tone}`;
+    el.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+    el.innerHTML = `${icon(tone === 'error' ? 'alert' : tone === 'success' ? 'check' : 'activity', 'toast-icon')}<div class="toast-msg"></div><button type="button" class="icon-btn" aria-label="Dismiss notification">${icon('x')}</button>`;
+    el.querySelector('.toast-msg').textContent = message;
+    el.querySelector('button').addEventListener('click', () => el.remove());
+    box.append(el);
+    while (box.children.length > 4) box.firstElementChild.remove();
+    const lifetime = tone === 'error' ? 6500 : 4000;
+    setTimeout(() => {
+      el.classList.add('leaving');
+      setTimeout(() => el.remove(), 260);
+    }, lifetime);
+  }
+
+  function confirmDialog({ title, text, confirmLabel = 'Confirm', danger = false }) {
+    return new Promise((resolve) => {
+      const dialog = $('#confirmDialog');
+      $('#confirmTitle').textContent = title;
+      $('#confirmText').textContent = text;
+      const ok = $('#confirmOk');
+      ok.textContent = confirmLabel;
+      ok.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
+      dialog.returnValue = '';
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), { once: true });
+      dialog.showModal();
+    });
+  }
+
+  /* ---------- Loaders ---------- */
+  async function loadFiles(quiet = true) {
+    const data = await api('/api/files', { quiet });
+    setIfChanged('files', data.files || [], 'files');
+  }
+
+  async function loadProjects(quiet = true) {
+    const data = await api('/api/projects', { quiet });
+    setIfChanged('projects', data.projects || [], 'projects');
+  }
+
+  async function loadDefault(quiet = true) {
+    const data = await api('/api/default', { quiet });
+    setIfChanged('defaultInfo', data.default ?? null, 'default');
+  }
+
+
+  async function loadProcs(quiet = true) {
+    const data = await api('/api/procs', { quiet });
+    applyProcs(data.procs || []);
+  }
+
+  async function loadSystem(quiet = true) {
+    const data = await api('/api/system', { quiet });
+    state.system = data;
+    if (typeof data.cpu === 'number') pushSample('cpu', data.cpu);
+    if (data.memory && typeof data.memory.percent === 'number') pushSample('memory', data.memory.percent);
+    if (activeRouteId === 'overview') requestPaint();
+  }
+
+  function applyProcs(procs) {
+    for (const proc of procs) {
+      if (!state.runs.has(proc.pid)) {
+        addRun({ pid: proc.pid, name: proc.name, kind: proc.kind });
+        pushFeed({ cls: 'info', tag: proc.name, text: `Reconnected to pid ${proc.pid}` });
+      }
+    }
+    setIfChanged('procs', procs, 'list');
+  }
+
+  function defaultMatches(name) {
+    const info = state.defaultInfo;
+    return Boolean(info) && (info.name === name || info.name === name.replace(/\.zip$/i, ''));
+  }
+
+  /* ---------- Runs and output ---------- */
+  function addRun({ pid, name, kind = 'script' }) {
+    const existing = state.runs.get(pid);
+    if (existing) return existing;
+    const run = { pid, name, kind, since: 0, lines: [], partial: '', done: false, code: null };
+    state.runs.set(pid, run);
+    notify('list');
+    return run;
+  }
+
+  function activeRuns() {
+    return [...state.runs.values()].filter((run) => !run.done);
+  }
+
+  function lastActiveRun() {
+    const runs = activeRuns();
+    return runs[runs.length - 1] || null;
+  }
+
+  function runForName(name) {
+    return activeRuns().find((run) => run.name === name || run.name.startsWith(`${name}/`)) || null;
+  }
+
+
+  function findUrl(run) {
+    const start = Math.max(0, run.lines.length - 40);
+    for (let i = run.lines.length - 1; i >= start; i -= 1) {
+      const match = run.lines[i].text.match(/https?:\/\/[^\s"'<>]+/);
+      if (match) return match[0].replace(/[.,;)]+$/, '');
+    }
+    return null;
+  }
+
+  async function pollRun(run) {
+    let data;
+    try {
+      data = await api(`/api/output/${enc(run.pid)}?since=${run.since}`, { quiet: true });
+    } catch (err) {
+      if (err.status === 404) finishRun(run, null);
+      return;
+    }
+    const items = (data.lines || []).map((text) => ({ text, cls: 'proc' }));
+    const nextPartial = data.partial || '';
+    const partialChanged = nextPartial !== run.partial;
+    if (items.length) {
+      run.lines.push(...items);
+      if (run.lines.length > LOG_LINE_LIMIT) run.lines.splice(0, run.lines.length - LOG_LINE_LIMIT);
+      run.since = data.next;
+      pushFeed(...items.map(({ text }) => ({ cls: 'proc', tag: run.name, text, pid: run.pid })));
+    }
+    run.partial = nextPartial;
+    if (items.length || partialChanged) notify('runs', { pid: run.pid, items, partial: run.partial, done: false });
+    if (data.done) finishRun(run, data.code);
+  }
+
+  function finishRun(run, code) {
+    if (run.done) return;
+    run.done = true;
+    run.code = code;
+    run.partial = '';
+    const failed = code !== 0 && code !== null;
+    pushFeed({
+      cls: failed ? 'err' : 'sys',
+      tag: run.name,
+      text: code === null ? 'Process ended' : `Finished with exit code ${code}`
+    });
+    notify('runs', { pid: run.pid, items: [], partial: '', done: true });
+    notify('list');
+  }
+
+  function addLocalLine(run, text, cls = 'cmd') {
+    const item = { text, cls };
+    run.lines.push(item);
+    if (run.lines.length > LOG_LINE_LIMIT) run.lines.splice(0, run.lines.length - LOG_LINE_LIMIT);
+    notify('runs', { pid: run.pid, items: [item], partial: run.partial, done: run.done });
+    pushFeed({ cls, tag: run.name, text });
+  }
+
+  /* ---------- Polling ---------- */
+  let pollTimer = 0;
+  let polling = false;
+  let pollQueued = false;
+
+  async function pollOnce() {
+    if (!state.user) return;
+    if (polling) {
+      pollQueued = true;
+      return;
+    }
+    polling = true;
+    try {
+      const started = performance.now();
+      await loadProcs();
+      state.latencyMs = Math.round(performance.now() - started);
+      state.lastSync = Date.now();
+      setOnline(true);
+      await loadSystem().catch(() => {});
+      await Promise.all(activeRuns().map(pollRun));
+      state.pollTick += 1;
+      if (state.pollTick % 4 === 0) {
+        await Promise.allSettled([loadFiles(), loadProjects(), loadDefault()]);
+      }
+      if (activeRouteId === 'account') requestPaint();
+    } catch {
+      setOnline(false);
+    } finally {
+      polling = false;
+      clearTimeout(pollTimer);
+      if (pollQueued) {
+        pollQueued = false;
+        pollOnce();
+      } else {
+        pollTimer = setTimeout(pollOnce, document.hidden ? POLL_HIDDEN_MS : POLL_INTERVAL_MS);
+      }
+    }
+  }
+
+  function refreshNow() {
+    return pollOnce();
+  }
+
+  function setOnline(value) {
+    if (state.online === value) return;
+    const wasOnline = state.online;
+    state.online = value;
+    renderConnection();
+    if (wasOnline === true && value === false) toast('Lost connection to the ADI server. Retrying…', 'error');
+    notify('online');
+  }
+
+  function renderConnection() {
+    const label = state.online === true ? 'Live' : state.online === false ? 'Offline' : 'Connecting';
+    const tone = state.online === true ? 'live' : state.online === false ? 'danger' : '';
+    const pill = $('#connPill');
+    pill.textContent = label;
+    pill.className = `badge ${tone}`;
+    const sideText = state.online === true
+      ? 'Connected to ADI'
+      : state.online === false ? 'Server unreachable' : 'Connecting…';
+    $('#sideConnText').textContent = sideText;
+    const side = $('#sideConn');
+    side.classList.toggle('is-live', state.online === true);
+    side.classList.toggle('is-down', state.online === false);
+  }
+
+  /* ---------- Actions: scripts, projects, default ---------- */
+  async function runScript(name) {
+    if (!name.endsWith('.py')) throw new Error('Only .py files can be run.');
+    const data = await api(`/api/run/${enc(name)}`, { method: 'POST' });
+    addRun({ pid: data.pid, name: data.name });
+    state.selectedPid = data.pid;
+    pushFeed({ cls: 'sys', tag: data.name, text: `Running (pid ${data.pid})` });
+    toast(`Running ${data.name}`, 'success');
+    return data;
+  }
+
+  async function hostProject(name) {
+    const data = await api(`/api/host/${enc(name)}`, { method: 'POST' });
+    addRun({ pid: data.pid, name: data.name });
+    state.selectedPid = data.pid;
+    if (data.already) {
+      toast(`${data.name} is already running`, 'info');
+    } else {
+      pushFeed({ cls: 'sys', tag: data.name, text: `Hosting project (pid ${data.pid})` });
+      toast(`Hosting ${data.name}`, 'success');
+    }
+    return data;
+  }
+
+  async function startDefault(quiet = false) {
+    const data = await api('/api/default/start', { method: 'POST' });
+    addRun({ pid: data.pid, name: data.name, kind: data.kind === 'project' ? 'script' : 'script' });
+    state.selectedPid = data.pid;
+    pushFeed({ cls: 'sys', tag: data.name, text: `Default started (pid ${data.pid})` });
+    if (!quiet) toast(`Started ${data.name}`, 'success');
+    return data;
+  }
+
+  async function setDefault(name) {
+    const data = await api('/api/default', { method: 'POST', body: { name } });
+    setIfChanged('defaultInfo', data.default ?? null, 'default');
+    toast(`Default set to ${name}`, 'success');
+    await loadDefault();
+  }
+
+  async function clearDefault() {
+    await api('/api/default', { method: 'POST', body: { clear: true } });
+    setIfChanged('defaultInfo', null, 'default');
+    toast('Default cleared', 'info');
+    await loadDefault();
+  }
+
+  async function killPid(pid) {
+    const data = await api(`/api/kill/${enc(pid)}`, { method: 'POST' });
+    const run = state.runs.get(pid) || state.runs.get(String(pid));
+    if (run) pushFeed({ cls: 'sys', tag: run.name, text: `Stop requested (pid ${pid})` });
+    toast(data.killed ? 'Process stopped' : 'Process was not running', data.killed ? 'success' : 'info');
+    refreshNow();
+    return data.killed;
+  }
+
+  async function killAllScripts() {
+    const data = await api('/api/killall', { method: 'POST' });
+    toast(`Stopped ${plural(data.killed || 0, 'script')}`, 'success');
+    refreshNow();
+    return data.killed;
+  }
+
+  async function sendToRun(run, text) {
+    if (run.done) throw new Error('That process has already finished.');
+    await api(`/api/send/${enc(run.pid)}`, { method: 'POST', body: { text } });
+    addLocalLine(run, `› ${text}`, 'cmd');
+  }
+
+  async function deleteFile(name) {
+    await api(`/api/file/${enc(name)}`, { method: 'DELETE' });
+    pushFeed({ cls: 'sys', tag: 'files', text: `Deleted ${name}` });
+    toast(`Deleted ${name}`, 'success');
+    await Promise.allSettled([loadFiles(false), loadDefault(false)]);
+  }
+
+  async function deleteFileWithConfirm(name) {
+    const ok = await confirmDialog({
+      title: 'Delete file?',
+      text: `${name} will be removed from the server. This cannot be undone.`,
+      confirmLabel: 'Delete',
+      danger: true
+    });
+    if (ok) await deleteFile(name);
+  }
+
+  async function previewFile(name) {
+    const dialog = $('#previewDialog');
+    const body = $('#previewBody');
+    $('#previewTitle').textContent = name;
+    body.textContent = 'Loading…';
+    if (!dialog.open) dialog.showModal();
+    try {
+      const res = await fetch(`/api/file/${enc(name)}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('File not found.');
+      const bytes = await res.arrayBuffer();
+      if (bytes.byteLength > PREVIEW_BYTE_LIMIT) {
+        body.textContent = 'This file is too large to preview. Download it instead.';
+        return;
+      }
+      let text;
+      try {
+        text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      } catch {
+        body.textContent = 'Binary file. Download it to open it.';
+        return;
+      }
+      const lines = text.split('\n');
+      const shown = lines.slice(0, PREVIEW_LINE_LIMIT).join('\n');
+      body.textContent = lines.length > PREVIEW_LINE_LIMIT
+        ? `${shown}\n\n… ${lines.length - PREVIEW_LINE_LIMIT} more lines`
+        : shown;
+    } catch (err) {
+      body.textContent = err.message || 'Preview failed.';
+    }
+  }
+
+  /* ---------- Session ---------- */
+  async function autoStartDefault() {
+    if (!state.defaultInfo) return;
+    try {
+      await startDefault(true);
+    } catch (err) {
+      pushFeed({ cls: 'err', text: `Default did not start: ${err.message}` });
+    }
+  }
+
+
+  async function startSession() {
+    if (state.session === 'running') {
+      toast('Session is already running.', 'info');
+      return;
+    }
+    state.session = 'running';
+    pushFeed({ cls: 'sys', text: 'Session started.' }, { cls: 'info', text: 'Type help to see available commands.' });
+    notify('session');
+    await autoStartDefault();
+  }
+
+  async function stopSession() {
+    if (state.session !== 'running') {
+      toast('Session is not running.', 'info');
+      return;
+    }
+    const scripts = activeRuns().length;
+    if (scripts) {
+      const ok = await confirmDialog({
+        title: 'Stop session?',
+        text: `${plural(scripts, 'running script')} will be stopped. The hosted process keeps running.`,
+        confirmLabel: 'Stop session',
+        danger: true
+      });
+      if (!ok) return;
+      await killAllScripts();
+    }
+    state.session = 'stopped';
+    pushFeed({ cls: 'err', text: 'Session stopped. Type start to continue.' });
+    notify('session');
+  }
+
+  async function stopAllWithConfirm() {
+    const scripts = activeRuns().length;
+    if (!scripts) {
+      toast('No scripts are running.', 'info');
+      return;
+    }
+    const ok = await confirmDialog({
+      title: 'Stop all scripts?',
+      text: `${plural(scripts, 'script')} will be stopped. The hosted process keeps running.`,
+      confirmLabel: 'Stop all',
+      danger: true
+    });
+    if (ok) await killAllScripts();
+  }
+
+  /* ---------- Uploads ---------- */
+  function uploadFile(file, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/upload');
+      xhr.setRequestHeader('X-Filename', enc(file.name));
+      xhr.setRequestHeader('X-CSRF-Token', state.csrf || '');
+      xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) onProgress(event.loaded / event.total);
+      };
+      xhr.onload = () => {
+        let data = null;
+        try {
+          data = JSON.parse(xhr.responseText);
+        } catch {
+          data = null;
+        }
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data || {});
+        else reject(new ApiError(xhr.status, data?.error || `Upload failed (HTTP ${xhr.status})`));
+      };
+      xhr.onerror = () => reject(new ApiError(0, 'Upload failed: cannot reach the ADI server.'));
+      xhr.send(file);
+    });
+  }
+
+  function addUploadRow(file) {
+    const tray = $('[data-slot="uploads"]');
+    if (!tray) return null;
+    const row = document.createElement('div');
+    row.className = 'upload-row';
+    row.setAttribute('role', 'status');
+    row.innerHTML = '<div class="upload-top"><span class="upload-name"></span><span class="upload-state">Uploading…</span></div><div class="bar-track"><div class="bar-fill"></div></div>';
+    row.querySelector('.upload-name').textContent = file.name;
+    tray.prepend(row);
+    return row;
+  }
+
+  function setRowProgress(row, ratio) {
+    if (!row) return;
+    const percent = Math.round(ratio * 100);
+    row.querySelector('.bar-fill').style.width = `${percent}%`;
+    row.querySelector('.upload-state').textContent = `${percent}%`;
+  }
+
+  function completeRow(row, text) {
+    if (!row) return;
+    row.classList.add('done');
+    row.querySelector('.bar-fill').style.width = '100%';
+    row.querySelector('.upload-state').textContent = text;
+    setTimeout(() => row.remove(), 6000);
+  }
+
+  function failRow(row, text) {
+    if (!row) return;
+    row.classList.add('failed');
+    row.querySelector('.upload-state').textContent = text;
+  }
+
+  async function handleUploads(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    for (const file of files) {
+      const row = addUploadRow(file);
+      if (file.size > MAX_UPLOAD_BYTES) {
+        failRow(row, 'Larger than 50 MB');
+        toast(`${file.name} is larger than 50 MB`, 'error');
+        continue;
+      }
+      try {
+        const data = await uploadFile(file, (ratio) => setRowProgress(row, ratio));
+        if (data.error) {
+          failRow(row, data.error);
+          pushFeed({ cls: 'err', tag: 'upload', text: `${file.name}: ${data.error}` });
+          toast(data.error, 'error');
+          continue;
+        }
+        completeRow(row, `Saved as ${data.saved}`);
+        pushFeed({ cls: 'sys', tag: 'upload', text: `Uploaded ${data.saved} (${fmtBytes(data.size)})` });
+        if (data.project) {
+          if (data.entry) {
+            pushFeed({ cls: 'info', tag: 'upload', text: `Extracted ${data.project} (entry: ${data.entry})` });
+            if (state.autoRun) await hostProject(data.project);
+          } else {
+            pushFeed({ cls: 'err', tag: 'upload', text: `${data.project}: no server.py, app.py, main.py or bot.py found` });
+          }
+        } else if (state.autoRun && data.saved.endsWith('.py')) {
+          await runScript(data.saved);
+        }
+      } catch (err) {
+        failRow(row, err.message);
+        toast(`${file.name}: ${err.message}`, 'error');
+      }
+    }
+    await Promise.allSettled([loadFiles(), loadProjects(), loadDefault()]);
+  }
+
+  /* ---------- Terminal commands ---------- */
+  function echo(text, cls = 'sys') {
+    pushFeed({ cls, text });
+  }
+
+  function targetRunForInput(raw) {
+    const match = raw.match(/^([0-9a-f]{8})\s+([\s\S]*)$/i);
+    if (match) {
+      const run = state.runs.get(match[1].toLowerCase());
+      if (run && !run.done) return { run, text: match[2] };
+    }
+    return { run: lastActiveRun(), text: raw };
+  }
+
+  async function listFilesToFeed() {
+    const data = await api('/api/files', { quiet: true });
+    setIfChanged('files', data.files || [], 'files');
+    if (!data.files?.length) return echo('No files saved yet.', 'info');
+    data.files.forEach((file) => echo(`  ${file.name.padEnd(28)} ${fmtBytes(file.size)}`, 'proc'));
+  }
+
+  async function listProjectsToFeed() {
+    await loadProjects(false);
+    if (!state.projects.length) return echo('No ZIP projects hosted yet.', 'info');
+    state.projects.forEach((project) => echo(`  ${project.name.padEnd(28)} ${project.entry || 'no entry file'}`, 'proc'));
+  }
+
+  function listProcsToFeed() {
+    const runs = activeRuns();
+    if (!runs.length) return echo('No processes running.', 'info');
+    runs.forEach((run) => echo(`  ${run.pid}  ${run.kind.padEnd(7)} ${run.name}`, 'proc'));
+  }
+
+  async function catFileToFeed(name) {
+    const res = await fetch(`/api/file/${enc(name)}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`File not found: ${name}`);
+    const bytes = await res.arrayBuffer();
+    let text;
+    try {
+      text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } catch {
+      return echo('[Binary file. Cannot display content.]', 'info');
+    }
+    const lines = text.split('\n').slice(0, 300);
+    lines.forEach((line) => echo(line, 'proc'));
+  }
+
+
+  async function dispatchCommand(cmd, args, rest, raw) {
+    if (!KNOWN_COMMANDS.includes(cmd)) {
+      const run = lastActiveRun();
+      if (run) return sendToRun(run, raw);
+      throw new Error(`Command not found: ${cmd}. Type help.`);
+    }
+    if (state.session !== 'running' && !SESSION_FREE_COMMANDS.includes(cmd)) {
+      throw new Error('Session is stopped. Type start to continue.');
+    }
+    switch (cmd) {
+      case 'run':
+      case 'python':
+      case 'python3':
+        if (!rest) throw new Error('Usage: run <file.py>');
+        return runScript(rest).then(() => undefined);
+      case 'in': {
+        const { run, text } = targetRunForInput(rest);
+        if (!run) throw new Error('No script is running. Run one first.');
+        return sendToRun(run, text);
+      }
+      case 'host':
+        if (!rest) throw new Error('Usage: host <project>');
+        return hostProject(rest).then(() => undefined);
+      case 'projects':
+        return listProjectsToFeed();
+      case 'ps':
+        return listProcsToFeed();
+      case 'kill':
+        if (args[0]) return killPid(args[0]);
+        return killAllScripts().then(() => undefined);
+      case 'bot':
+        return botCommand(args);
+      case 'default':
+        if (!args[0]) {
+          const info = state.defaultInfo;
+          echo(info ? `Default: ${info.name} (${info.kind})` : 'No default set. Usage: default <file.py | project>', 'info');
+          return undefined;
+        }
+        if (args[0].toLowerCase() === 'clear') return clearDefault();
+        return setDefault(rest);
+      case 'autorun':
+        state.autoRun = rest.toLowerCase() !== 'off';
+        echo(`Auto-run after upload: ${state.autoRun ? 'on' : 'off'}`, 'sys');
+        requestPaint();
+        return undefined;
+      case 'start':
+        return startSession();
+      case 'stop':
+        return stopSession();
+      case 'restart':
+        activeView?.clearLog?.();
+        state.session = 'idle';
+        return startSession();
+      case 'clear':
+        activeView?.clearLog?.();
+        return undefined;
+      case 'upload':
+        location.hash = '#files';
+        return undefined;
+      case 'ls':
+      case 'dir':
+        return listFilesToFeed();
+      case 'cat':
+        if (!args[0]) throw new Error('Usage: cat <file>');
+        return catFileToFeed(rest);
+      case 'rm':
+        if (!args[0]) throw new Error('Usage: rm <file>');
+        return deleteFile(rest);
+      case 'echo':
+        echo(rest, 'proc');
+        return undefined;
+      case 'date':
+        echo(new Date().toString(), 'proc');
+        return undefined;
+      case 'whoami':
+        echo(state.user?.username || 'adi-user', 'proc');
+        return undefined;
+      case 'pwd':
+        echo('/yash_files (on the ADI server)', 'proc');
+        return undefined;
+      case 'uname':
+        echo('ADI Hosting · web and bot host', 'proc');
+        return undefined;
+      case 'neofetch':
+        echo('  ADI Hosting · files, scripts and ZIP projects', 'proc');
+        return undefined;
+      case 'help':
+        HELP_LINES.forEach((line) => echo(line, 'info'));
+        return undefined;
+      default:
+        throw new Error(`Command not found: ${cmd}. Type help.`);
+    }
+  }
+
+  async function executeCommand(raw) {
+    const input = raw.trim();
+    if (!input) return;
+    const parts = input.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const args = parts.slice(1);
+    const rest = args.join(' ');
+    const shown = input;
+    commandHistory.push(input);
+    if (commandHistory.length > CMD_HISTORY_LIMIT) commandHistory.shift();
+    historyIndex = commandHistory.length;
+    echo(`$ ${shown}`, 'cmd');
+    try {
+      await dispatchCommand(cmd, args, rest, input);
+    } catch (err) {
+      echo(`Error: ${err.message}`, 'err');
+    }
+  }
+
+  /* ---------- Log rendering ---------- */
+  function createLogLine({ text = '', cls = 'proc', tag = '' }) {
+    const line = document.createElement('div');
+    line.className = `log-line ${cls}`;
+    if (tag) {
+      const tagEl = document.createElement('span');
+      tagEl.className = 'log-tag';
+      tagEl.textContent = `[${tag}]`;
+      line.append(tagEl);
+    }
+    line.append(document.createTextNode(text || ' '));
+    return line;
+  }
+
+  function isNearBottom(el) {
+    return el.scrollHeight - el.scrollTop - el.clientHeight < 96;
+  }
+
+  function syncEmpty(root) {
+    const lines = $('.log-lines', root);
+    const partial = $('.log-partial', root);
+    root.dataset.empty = String(!lines.childElementCount && !partial.textContent);
+  }
+
+  function updateJumpButton(root) {
+    const jump = root.parentElement?.querySelector('[data-jump]');
+    if (jump) jump.hidden = isNearBottom(root);
+  }
+
+  function bindLogScroll(root) {
+    root.addEventListener('scroll', () => updateJumpButton(root), { passive: true });
+  }
+
+  function appendLog(root, items) {
+    const lines = $('.log-lines', root);
+    const stick = isNearBottom(root);
+    if (items.length) {
+      const fragment = document.createDocumentFragment();
+      items.forEach((item) => fragment.append(createLogLine(item)));
+      lines.append(fragment);
+      const excess = lines.childElementCount - DOM_LINE_LIMIT;
+      for (let i = 0; i < excess; i += 1) lines.firstElementChild.remove();
+    }
+    syncEmpty(root);
+    if (stick) root.scrollTop = root.scrollHeight;
+    updateJumpButton(root);
+  }
+
+  function setPartial(root, text) {
+    const stick = isNearBottom(root);
+    $('.log-partial', root).textContent = text || '';
+    syncEmpty(root);
+    if (stick) root.scrollTop = root.scrollHeight;
+    updateJumpButton(root);
+  }
+
+  function resetLog(root, items, partial = '') {
+    $('.log-lines', root).replaceChildren();
+    appendLog(root, items);
+    setPartial(root, partial);
+  }
+
+  /* ---------- Views ---------- */
+  function pageHead({ eyebrow, title, subtitle, actions = '' }) {
+    return `<header class="page-head reveal">
+      <div class="page-heading">
+        <p class="eyebrow">${esc(eyebrow)}</p>
+        <h1 class="page-title" tabindex="-1">${esc(title)}</h1>
+        <p class="page-sub">${esc(subtitle)}</p>
+      </div>
+      ${actions ? `<div class="actions">${actions}</div>` : ''}
+    </header>`;
+  }
+
+  function dropzoneHtml({ action, title, hint }) {
+    return `<button type="button" class="dropzone" data-dropzone data-action="${action}">
+      <span class="dropzone-icon">${icon('upload')}</span>
+      <span class="dropzone-title">${esc(title)}</span>
+      <span class="hint">${esc(hint)}</span>
+    </button>`;
+  }
+
+  function greeting() {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good morning';
+    if (hour < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+
+  function runRowHtml(run) {
+    return `<div class="item">
+      <div class="item-icon py">${icon('terminal')}</div>
+      <div class="item-main">
+        <div class="item-title">${esc(run.name)}</div>
+        <div class="item-meta">pid <span class="mono">${esc(run.pid)}</span> · Script</div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="btn btn-sm btn-danger" data-action="kill-pid" data-pid="${esc(run.pid)}">${icon('stop')}Stop</button>
+      </div>
+    </div>`;
+  }
+
+  function statShell(slotName, label, iconName) {
+    return `<article class="card stat reveal">
+      <div class="stat-head"><p class="stat-label">${esc(label)}</p><span class="stat-icon">${icon(iconName)}</span></div>
+      <div class="stat-body" data-slot="${slotName}"></div>
+      <p class="stat-meta" data-slot="${slotName}Meta"></p>
+    </article>`;
+  }
+
+  function mountOverview(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Workspace',
+      title: `${greeting()}, ${state.user?.fullName?.split(' ')[0] || state.user?.username || 'there'}`,
+      subtitle: 'Live server health, your scripts and projects, read directly from the ADI server.',
+      actions: `<button type="button" class="btn btn-primary" data-action="start-session">${icon('power')}Start session</button>`
+    })}
+      <section class="grid stats-grid" aria-label="Server statistics">
+        ${statShell('cpu', 'CPU', 'cpu')}
+        ${statShell('memory', 'Memory', 'memory')}
+        ${statShell('disk', 'Server storage', 'hard-drive')}
+        ${statShell('processes', 'Your processes', 'activity')}
+      </section>
+      <div class="grid cols-main spaced">
+        <section class="card reveal" aria-labelledby="ov-history">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="ov-history">Resource history</h2><p class="card-sub">Sampled every few seconds while this page is open</p></div></div>
+          <div data-slot="history"></div>
+        </section>
+        <section class="card reveal" aria-labelledby="ov-quick">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="ov-quick">Quick actions</h2><p class="card-sub">Jump straight into common tasks</p></div></div>
+          <div class="quick-grid">
+            <button type="button" class="quick" data-action="pick-files"><span class="quick-icon">${icon('upload')}</span><span>Upload files</span></button>
+            <a class="quick" href="#runner"><span class="quick-icon">${icon('play')}</span><span>Run a script</span></a>
+            <a class="quick" href="#zip"><span class="quick-icon">${icon('package')}</span><span>Host a project</span></a>
+            <a class="quick" href="#terminal"><span class="quick-icon">${icon('terminal')}</span><span>Open terminal</span></a>
+            <button type="button" class="quick" data-action="start-session"><span class="quick-icon">${icon('power')}</span><span>Start session</span></button>
+          </div>
+        </section>
+      </div>
+      <div class="grid cols-2 spaced">
+        <section class="card reveal" aria-labelledby="ov-running">
+          <div class="card-head">
+            <div class="grow"><h2 class="card-title" id="ov-running">Running now</h2><p class="card-sub">Scripts and bots alive on the server</p></div>
+            <a class="btn btn-sm btn-ghost" href="#processes">All processes</a>
+          </div>
+          <div data-slot="running"></div>
+        </section>
+        <section class="card reveal" aria-labelledby="ov-activity">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="ov-activity">Recent activity</h2><p class="card-sub">Newest first</p></div></div>
+          <div data-slot="activity"></div>
+        </section>
+      </div>
+      <div class="grid cols-2 spaced">
+        <section class="card reveal" aria-labelledby="ov-default">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="ov-default">Default project</h2><p class="card-sub">Starts automatically with the session</p></div></div>
+          <div data-slot="default"></div>
+        </section>
+        <section class="card reveal" aria-labelledby="ov-workspace">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="ov-workspace">Your workspace</h2><p class="card-sub">Private to this account</p></div></div>
+          <div class="kv" data-slot="workspace"></div>
+        </section>
+      </div>`;
+
+    const paint = () => {
+      const sys = state.system;
+      const runs = activeRuns();
+      const files = state.files;
+      const projects = state.projects;
+
+      paintSlot(root, 'cpu', sys ? gaugeHtml(sys.cpu, 'CPU usage') : gaugeHtml(null, 'CPU usage'));
+      paintSlot(root, 'cpuMeta', sys
+        ? (sys.cpu === null ? 'Measuring…' : `${sys.cores || '—'} cores${sys.load ? ` · load ${sys.load[0].toFixed(2)}` : ''}`)
+        : 'Loading…');
+
+      paintSlot(root, 'memory', gaugeHtml(sys?.memory?.percent ?? null, 'Memory use'));
+      paintSlot(root, 'memoryMeta', sys?.memory
+        ? `${fmtBytes(sys.memory.used)} of ${fmtBytes(sys.memory.total)}`
+        : (sys ? 'Not reported by this device' : 'Loading…'));
+
+      paintSlot(root, 'disk', gaugeHtml(sys?.disk?.percent ?? null, 'Server storage use'));
+      paintSlot(root, 'diskMeta', sys?.disk
+        ? `${fmtBytes(sys.disk.free)} free of ${fmtBytes(sys.disk.total)}`
+        : (sys ? 'Not reported by this device' : 'Loading…'));
+
+      paintSlot(root, 'processes', `<span class="stat-value">${runs.length}</span>`);
+      paintSlot(root, 'processesMeta', runs.length ? `${plural(runs.length, 'process')} alive now` : 'Nothing running right now');
+
+      const cpuNow = state.history.cpu.length ? `${state.history.cpu[state.history.cpu.length - 1].toFixed(1)}%` : '—';
+      const memNow = state.history.memory.length ? `${state.history.memory[state.history.memory.length - 1].toFixed(1)}%` : '—';
+      paintSlot(root, 'history', `
+        <div class="spark-block">
+          <div class="spark-head"><span>CPU</span><strong>${cpuNow}</strong></div>
+          ${sparkHtml(state.history.cpu, 'cpu', 'CPU usage')}
+        </div>
+        <div class="spark-block">
+          <div class="spark-head"><span>Memory</span><strong>${memNow}</strong></div>
+          ${sparkHtml(state.history.memory, 'mem', 'Memory usage')}
+        </div>`);
+
+      paintSlot(root, 'running', runs.length
+        ? `<div class="list">${runs.slice(-5).reverse().map(runRowHtml).join('')}</div>`
+        : emptyState('activity', 'Nothing is running', 'Start a script from the Script Runner or host a ZIP project.', '<a class="btn btn-sm" href="#runner">Open Script Runner</a>'));
+
+      const items = state.feed.slice(-12).reverse();
+      paintSlot(root, 'activity', items.length
+        ? `<ol class="feed-list">${items.map((entry) => `<li class="feed-item ${esc(entry.cls)}"><time>${esc(fmtClock(entry.t))}</time><span class="feed-tag">${esc(entry.tag || 'system')}</span><span class="feed-text">${esc(entry.text)}</span></li>`).join('')}</ol>`
+        : emptyState('terminal', 'No activity yet', 'Script output and events show up here as they happen.'));
+
+      paintSlot(root, 'default', defaultSummaryHtml());
+
+      const storedBytes = sys ? fmtBytes(sys.stored) : '—';
+      paintSlot(root, 'workspace', [
+        kvRow('Saved files', files ? String(files.length) : '—'),
+        kvRow('Stored size', storedBytes),
+        kvRow('ZIP projects', projects ? String(projects.length) : '—'),
+        kvRow('Server uptime', sys?.uptime != null ? fmtUptime(sys.uptime) : '—')
+      ].join(''));
+    };
+
+    return { paint, onFeed: () => requestPaint() };
+  }
+
+  function defaultSummaryHtml() {
+    const info = state.defaultInfo;
+    if (info === undefined) return skeletonRows(1);
+    if (!info) {
+      return emptyState('star', 'No default set', 'Choose a script or ZIP project to start automatically.', '<a class="btn btn-sm" href="#default">Choose default</a>');
+    }
+    const running = runForName(info.name);
+    const isProject = info.kind === 'project';
+    return `<div class="default-row">
+      <div class="item-icon ${isProject ? 'zip' : 'py'}">${icon(isProject ? 'package' : 'file')}</div>
+      <div class="item-main">
+        <div class="item-title">${esc(info.name)}</div>
+        <div class="item-meta">${isProject ? 'ZIP project' : 'Python file'} · ${running ? 'Running' : 'Not running'}</div>
+      </div>
+      <div class="item-actions">
+        ${running ? '' : `<button type="button" class="btn btn-sm btn-primary" data-action="start-default">${icon('play')}Start now</button>`}
+        <a class="btn btn-sm btn-ghost" href="#default">Manage</a>
+      </div>
+    </div>`;
+  }
+
+  function fileRowHtml(file) {
+    const kind = kindOf(file.name);
+    const attr = esc(file.name);
+    const isDefault = defaultMatches(file.name);
+    const running = runForName(file.name);
+    const url = esc(`/api/file/${enc(file.name)}`);
+    const primary = kind === 'py'
+      ? `<button type="button" class="btn btn-sm btn-primary" data-action="run-file" data-name="${attr}">${icon('play')}Run</button>`
+      : kind === 'zip'
+        ? `<button type="button" class="btn btn-sm" data-action="host-project" data-name="${attr}">${icon('package')}Host</button>`
+        : '';
+    const defaultItem = kind !== 'file'
+      ? `<button type="button" class="menu-item" role="menuitem" data-action="toggle-default" data-name="${attr}">${icon('star')}${isDefault ? 'Remove default' : 'Set as default'}</button>`
+      : '';
+    const meta = [
+      fmtBytes(file.size),
+      KIND_LABEL[kind],
+      isDefault ? '<span class="text-accent">Default</span>' : '',
+      running ? '<span class="text-live">Running</span>' : ''
+    ].filter(Boolean).join(' · ');
+    return `<div class="item">
+      <div class="item-icon ${kind}">${icon(KIND_ICON[kind])}</div>
+      <div class="item-main">
+        <div class="item-title" title="${attr}">${attr}</div>
+        <div class="item-meta">${meta}</div>
+      </div>
+      <div class="item-actions">
+        ${primary}
+        <div class="menu-wrap">
+          <button type="button" class="btn btn-sm btn-icon" data-action="toggle-menu" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${attr}" title="More actions">${icon('more')}</button>
+          <div class="menu" role="menu" aria-label="Actions for ${attr}" hidden>
+            <button type="button" class="menu-item" role="menuitem" data-action="preview-file" data-name="${attr}">${icon('eye')}Preview</button>
+            <a class="menu-item" role="menuitem" href="${url}" download="${attr}">${icon('download')}Download</a>
+            ${defaultItem}
+            <button type="button" class="menu-item danger" role="menuitem" data-action="delete-file" data-name="${attr}">${icon('trash')}Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function mountFiles(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Storage',
+      title: 'File Manager',
+      subtitle: 'Upload, preview, download and delete files kept on the ADI server. Python scripts and ZIP projects can be run from here.',
+      actions: `<button type="button" class="btn" data-action="refresh-files">${icon('refresh')}Refresh</button>
+        <button type="button" class="btn btn-primary" data-action="pick-files">${icon('upload')}Upload files</button>`
+    })}
+      <div class="grid cols-files">
+        <section class="card reveal" aria-labelledby="upload-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="upload-title">Upload</h2><p class="card-sub">Drag files in or browse. Up to 50 MB each.</p></div></div>
+          ${dropzoneHtml({ action: 'pick-files', title: 'Drop files here', hint: 'or click to browse · zip archives are extracted automatically' })}
+          <div class="upload-tray" data-slot="uploads" aria-live="polite"></div>
+        </section>
+        <section class="card reveal" aria-labelledby="files-title">
+          <div class="card-head">
+            <div class="grow"><h2 class="card-title" id="files-title">Stored files</h2><p class="card-sub" data-slot="fileSummary">Loading…</p></div>
+          </div>
+          <div class="toolbar">
+            <div class="search">
+              <span class="search-icon">${icon('search')}</span>
+              <label class="sr-only" for="fileSearch">Search files</label>
+              <input id="fileSearch" class="input" type="search" placeholder="Search files" autocomplete="off" value="${esc(state.fileQuery)}">
+            </div>
+            <label class="sr-only" for="fileSort">Sort files</label>
+            <select id="fileSort" class="select">
+              <option value="name" ${state.fileSort === 'name' ? 'selected' : ''}>Sort by name</option>
+              <option value="size" ${state.fileSort === 'size' ? 'selected' : ''}>Sort by size</option>
+            </select>
+          </div>
+          <div class="list" data-slot="files">${skeletonRows(3)}</div>
+        </section>
+      </div>`;
+
+    const paint = () => {
+      const files = state.files;
+      if (!files) {
+        paintSlot(root, 'files', skeletonRows(3));
+        return;
+      }
+      const total = files.reduce((sum, file) => sum + file.size, 0);
+      paintSlot(root, 'fileSummary', `${plural(files.length, 'file')} · ${fmtBytes(total)} total`);
+      if (!files.length) {
+        paintSlot(root, 'files', emptyState('folder', 'No files yet', 'Upload a file or a ZIP project to get started.'));
+        return;
+      }
+      const query = state.fileQuery.trim().toLowerCase();
+      const shown = files
+        .filter((file) => !query || file.name.toLowerCase().includes(query))
+        .sort((a, b) => (state.fileSort === 'size' ? b.size - a.size : a.name.localeCompare(b.name)));
+      paintSlot(root, 'files', shown.length
+        ? shown.map(fileRowHtml).join('')
+        : emptyState('search', 'No matches', 'Try a different name.'));
+    };
+
+    root.addEventListener('input', (event) => {
+      if (event.target.id !== 'fileSearch') return;
+      state.fileQuery = event.target.value;
+      paint();
+    });
+    root.addEventListener('change', (event) => {
+      if (event.target.id !== 'fileSort') return;
+      state.fileSort = event.target.value;
+      paint();
+    });
+
+    return { paint };
+  }
+
+  function mountRunner(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Workspace',
+      title: 'Python Script Runner',
+      subtitle: 'Run saved .py files, watch output stream in, and answer input prompts from the box below.',
+      actions: `<a class="btn" href="#files">${icon('upload')}Upload script</a>`
+    })}
+      <div class="grid cols-runner">
+        <section class="card reveal" aria-labelledby="scripts-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="scripts-title">Saved scripts</h2><p class="card-sub" data-slot="scriptSummary">Loading…</p></div></div>
+          <div class="list" data-slot="scripts">${skeletonRows(2)}</div>
+        </section>
+        <section class="card reveal" aria-labelledby="output-title">
+          <div class="card-head">
+            <div class="grow"><h2 class="card-title" id="output-title">Output</h2><p class="card-sub" data-slot="runHeader">No script selected</p></div>
+            <div class="row-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm btn-primary" data-action="start-selected" id="startSelected" disabled>${icon('play')}Start</button>
+              <button type="button" class="btn btn-sm btn-danger" data-action="stop-selected" id="stopSelected" disabled>${icon('stop')}Stop</button>
+            </div>
+          </div>
+          <div class="run-tabs" data-slot="tabs"></div>
+          <div class="console">
+            <div class="console-body" data-log data-placeholder="Select a script to run. Its output will appear here." tabindex="0" role="log" aria-label="Script output" aria-live="off">
+              <div class="log-lines"></div><div class="log-partial"></div>
+            </div>
+            <button type="button" class="btn btn-sm jump-latest" data-jump data-action="jump-latest" hidden>${icon('arrow-down')}Latest</button>
+            <form class="cmd-row" data-form="stdin" autocomplete="off">
+              <span class="prompt" aria-hidden="true">›</span>
+              <label class="sr-only" for="stdinInput">Send input to the selected script</label>
+              <input id="stdinInput" class="cmd-input" name="text" type="text" placeholder="Input for a running script…" disabled>
+              <button type="submit" class="btn btn-primary btn-sm" id="stdinSend" disabled>${icon('send')}<span>Send</span></button>
+            </form>
+          </div>
+        </section>
+      </div>`;
+
+    const logRoot = $('[data-log]', root);
+    const stopBtn = $('#stopSelected', root);
+    const startBtn = $('#startSelected', root);
+    const stdinInput = $('#stdinInput', root);
+    const stdinSend = $('#stdinSend', root);
+    let shownPid = null;
+    bindLogScroll(logRoot);
+
+    if (!state.selectedPid || !state.runs.has(state.selectedPid)) {
+      const last = [...state.runs.keys()].pop();
+      state.selectedPid = last || null;
+    }
+
+    const selectedRun = () => (state.selectedPid ? state.runs.get(state.selectedPid) || null : null);
+
+    const showSelected = () => {
+      const run = selectedRun();
+      const pid = run ? run.pid : null;
+      if (pid === shownPid) return;
+      shownPid = pid;
+      resetLog(logRoot, run ? run.lines : [], run ? run.partial : '');
+    };
+
+    const paint = () => {
+      const scripts = (state.files || []).filter((file) => kindOf(file.name) === 'py');
+      if (!state.files) {
+        paintSlot(root, 'scripts', skeletonRows(2));
+      } else {
+        paintSlot(root, 'scriptSummary', `${plural(scripts.length, 'script')} saved`);
+        paintSlot(root, 'scripts', scripts.length
+          ? scripts.map((file) => {
+            const attr = esc(file.name);
+            const running = runForName(file.name);
+            return `<div class="item">
+              <div class="item-icon py">${icon('file')}</div>
+              <div class="item-main"><div class="item-title" title="${attr}">${attr}</div><div class="item-meta">${fmtBytes(file.size)}${running ? ' · <span class="text-live">Running</span>' : ''}</div></div>
+              <div class="item-actions"><button type="button" class="btn btn-sm btn-primary" data-action="run-file" data-name="${attr}">${icon('play')}Run</button></div>
+            </div>`;
+          }).join('')
+          : emptyState('file', 'No scripts yet', 'Upload a .py file from the File Manager.', '<a class="btn btn-sm" href="#files">Open File Manager</a>'));
+      }
+
+      const recent = [...state.runs.values()].slice(-8);
+      paintSlot(root, 'tabs', recent.map((run) => {
+        const pressed = run.pid === state.selectedPid;
+        return `<button type="button" class="run-tab" data-action="select-run" data-pid="${esc(run.pid)}" aria-pressed="${pressed}">
+          <span class="status-dot ${run.done ? '' : 'on'}" aria-hidden="true"></span><span>${esc(run.name)}</span>
+        </button>`;
+      }).join(''));
+
+      const run = selectedRun();
+      const live = Boolean(run) && !run.done;
+      let header = 'No script selected';
+      if (run) {
+        const status = !run.done ? 'running' : run.code === null ? 'ended' : `exit ${run.code}`;
+        header = `${run.name} · pid ${run.pid} · ${status}`;
+      }
+      paintSlot(root, 'runHeader', esc(header));
+      setControl(stopBtn, !live);
+      setControl(startBtn, !run || live);
+      setControl(stdinInput, !live);
+      setControl(stdinSend, !live);
+      stdinInput.placeholder = live ? 'Input for the running script…' : 'Select a running script to send input';
+      showSelected();
+    };
+
+    return {
+      paint,
+      onRunOutput({ pid, items, partial }) {
+        if (pid !== shownPid) return;
+        appendLog(logRoot, items);
+        setPartial(logRoot, partial);
+      }
+    };
+  }
+
+  function mountTerminal(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Workspace',
+      title: 'Live Terminal',
+      subtitle: 'Every script, bot and command writes here as it happens. Type help for commands.',
+      actions: `<button type="button" class="btn btn-sm btn-primary" data-action="start-session">${icon('power')}Start</button>
+        <button type="button" class="btn btn-sm btn-danger" data-action="stop-session">${icon('stop')}Stop</button>`
+    })}
+      <section class="console console-tall reveal" aria-label="Terminal">
+        <div class="console-bar">
+          <span class="console-title">session</span>
+          <span data-slot="session"></span>
+          <span data-slot="count"></span>
+          <span class="grow"></span>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="term-clear">Clear view</button>
+        </div>
+        <div class="console-body" data-log data-placeholder="Type help to see commands. Output from scripts and the bot streams here." tabindex="0" role="log" aria-label="Terminal output" aria-live="off">
+          <div class="log-lines"></div><div class="log-partial"></div>
+        </div>
+        <button type="button" class="btn btn-sm jump-latest" data-jump data-action="jump-latest" hidden>${icon('arrow-down')}Latest</button>
+        <div class="quick-cmds" aria-label="Quick commands">
+          ${QUICK_COMMANDS.map((cmd) => `<button type="button" class="chip" data-action="term-run" data-cmd="${esc(cmd)}">${esc(cmd)}</button>`).join('')}
+        </div>
+        <form class="cmd-row" data-form="command" autocomplete="off">
+          <span class="prompt" aria-hidden="true">$</span>
+          <label class="sr-only" for="cmdInput">Terminal command</label>
+          <input id="cmdInput" class="cmd-input" name="command" type="text" placeholder="Enter command…" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button type="submit" class="btn btn-primary btn-sm">${icon('send')}<span>Run</span></button>
+        </form>
+      </section>`;
+
+    const logRoot = $('[data-log]', root);
+    bindLogScroll(logRoot);
+    resetLog(logRoot, state.feed.map(toLogItem));
+
+    const partialText = () => activeRuns()
+      .filter((run) => run.partial)
+      .map((run) => `[${run.name}] ${run.partial}`)
+      .join('\n');
+
+    root.addEventListener('keydown', (event) => {
+      if (event.target.id !== 'cmdInput' || event.isComposing) return;
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (historyIndex > 0) historyIndex -= 1;
+        event.target.value = commandHistory[historyIndex] ?? '';
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (historyIndex < commandHistory.length) historyIndex += 1;
+        event.target.value = commandHistory[historyIndex] ?? '';
+      }
+    });
+
+    return {
+      paint() {
+        paintSlot(root, 'session', sessionBadgeHtml());
+        paintSlot(root, 'count', badge(`${activeRuns().length} running`, 'plain'));
+      },
+      onFeed(entries) {
+        appendLog(logRoot, entries.map(toLogItem));
+      },
+      onRunOutput() {
+        setPartial(logRoot, partialText());
+      },
+      clearLog() {
+        resetLog(logRoot, []);
+      }
+    };
+  }
+
+  function toLogItem(entry) {
+    return { text: entry.text, cls: entry.cls || 'proc', tag: entry.tag || '' };
+  }
+
+  function sessionBadgeHtml() {
+    if (state.session === 'running') return badge('Active', 'live');
+    if (state.session === 'stopped') return badge('Stopped', 'danger');
+    return badge('Idle');
+  }
+
+  function projectRowHtml(project) {
+    const attr = esc(project.name);
+    const run = runForName(project.name);
+    const isDefault = defaultMatches(project.name);
+    const entryText = project.entry
+      ? `Entry: ${project.entry}`
+      : 'No entry file found (server.py, app.py, main.py or bot.py)';
+    const primary = run
+      ? `<button type="button" class="btn btn-sm btn-danger" data-action="kill-pid" data-pid="${esc(run.pid)}">${icon('stop')}Stop</button>
+         <button type="button" class="btn btn-sm" data-action="open-run" data-pid="${esc(run.pid)}">${icon('terminal')}Output</button>`
+      : `<button type="button" class="btn btn-sm btn-primary" data-action="host-project" data-name="${attr}" ${project.entry ? '' : 'disabled'}>${icon('play')}Host</button>`;
+    return `<div class="item">
+      <div class="item-icon zip">${icon('package')}</div>
+      <div class="item-main">
+        <div class="item-title">${attr}</div>
+        <div class="item-meta ${project.entry ? '' : 'text-danger'}">${esc(entryText)}</div>
+        <div class="badge-row">${run ? badge('Running', 'live') : badge('Stopped')}${isDefault ? badge('Default', 'purple') : ''}</div>
+      </div>
+      <div class="item-actions">
+        ${primary}
+        <button type="button" class="btn btn-sm btn-icon ${isDefault ? 'is-on' : ''}" data-action="toggle-default" data-name="${attr}" aria-pressed="${isDefault}" aria-label="${isDefault ? 'Remove default' : 'Set as default'}: ${attr}" title="${isDefault ? 'Remove default' : 'Set as default'}">${icon('star')}</button>
+      </div>
+    </div>`;
+  }
+
+  function mountZip(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Hosting',
+      title: 'ZIP Project Hosting',
+      subtitle: 'Upload a project as a .zip. ADI extracts it, installs requirements.txt when present, and runs server.py, app.py, main.py or bot.py.',
+      actions: `<button type="button" class="btn btn-primary" data-action="pick-zip">${icon('upload')}Upload ZIP</button>`
+    })}
+      <div class="grid cols-files">
+        <section class="card reveal" aria-labelledby="zip-upload-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="zip-upload-title">Upload project</h2><p class="card-sub">Only .zip archives are extracted into projects.</p></div></div>
+          ${dropzoneHtml({ action: 'pick-zip', title: 'Drop a project .zip here', hint: 'or click to browse · up to 50 MB' })}
+          <div class="upload-tray" data-slot="uploads" aria-live="polite"></div>
+        </section>
+        <section class="card reveal" aria-labelledby="zip-list-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="zip-list-title">Hosted projects</h2><p class="card-sub" data-slot="zipSummary">Loading…</p></div></div>
+          <div class="list" data-slot="projects">${skeletonRows(2)}</div>
+        </section>
+      </div>`;
+
+    return {
+      paint() {
+        const projects = state.projects;
+        if (!projects) {
+          paintSlot(root, 'projects', skeletonRows(2));
+          return;
+        }
+        paintSlot(root, 'zipSummary', plural(projects.length, 'project'));
+        paintSlot(root, 'projects', projects.length
+          ? projects.map(projectRowHtml).join('')
+          : emptyState('package', 'No projects yet', 'Upload a .zip project to host it here.'));
+      }
+    };
+  }
+
+  function processRowHtml(run) {
+    const url = findUrl(run);
+    const link = url
+      ? ` · <a class="inline-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>`
+      : '';
+    return `<div class="item">
+      <div class="item-icon py">${icon('terminal')}</div>
+      <div class="item-main">
+        <div class="item-title">${esc(run.name)}</div>
+        <div class="item-meta">pid <span class="mono">${esc(run.pid)}</span> · Script${link}</div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="btn btn-sm" data-action="open-run" data-pid="${esc(run.pid)}">${icon('eye')}Output</button>
+        <button type="button" class="btn btn-sm btn-danger" data-action="kill-pid" data-pid="${esc(run.pid)}">${icon('stop')}Stop</button>
+      </div>
+    </div>`;
+  }
+
+  function finishedRowHtml(run) {
+    const clean = run.code === 0 || run.code === null;
+    const label = run.code === null ? 'Ended' : run.code === 0 ? 'Exit 0' : `Exit ${run.code}`;
+    return `<div class="item">
+      <div class="item-icon ${clean ? 'muted' : 'bot'}">${icon(clean ? 'check' : 'alert')}</div>
+      <div class="item-main">
+        <div class="item-title">${esc(run.name)}</div>
+        <div class="item-meta">pid <span class="mono">${esc(run.pid)}</span></div>
+      </div>
+      <div class="item-actions">${badge(label, clean ? '' : 'danger')}</div>
+    </div>`;
+  }
+
+  function mountProcesses(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Hosting',
+      title: 'Running Processes',
+      subtitle: 'Every script, ZIP project and bot the server is running right now. Updates every second.',
+      actions: `<button type="button" class="btn" data-action="refresh-now">${icon('refresh')}Refresh</button>
+        <button type="button" class="btn btn-danger" data-action="stop-all">${icon('stop')}Stop all scripts</button>`
+    })}
+      <section class="card reveal" aria-labelledby="active-title">
+        <div class="card-head"><div class="grow"><h2 class="card-title" id="active-title">Live processes</h2><p class="card-sub">Stop all scripts from this page.</p></div></div>
+        <div class="list" data-slot="active"></div>
+      </section>
+      <section class="card reveal spaced" aria-labelledby="recent-title">
+        <div class="card-head"><div class="grow"><h2 class="card-title" id="recent-title">Recently finished</h2><p class="card-sub">Processes that exited during this session</p></div></div>
+        <div class="list" data-slot="recent"></div>
+      </section>`;
+
+    return {
+      paint() {
+        const runs = activeRuns();
+        paintSlot(root, 'active', runs.length
+          ? runs.slice().reverse().map(processRowHtml).join('')
+          : emptyState('activity', 'Nothing is running', 'Start a script or host a ZIP project and it will appear here.'));
+        const finished = [...state.runs.values()].filter((run) => run.done).slice(-6).reverse();
+        paintSlot(root, 'recent', finished.length
+          ? finished.map(finishedRowHtml).join('')
+          : emptyState('clock', 'No finished processes', 'Exit codes appear here after a process ends.'));
+      }
+    };
+  }
+
+  function mountDefault(root) {
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Hosting',
+      title: 'Default Project Manager',
+      subtitle: 'Pick one script or ZIP project to start automatically. Start session and dashboard open use it.'
+    })}
+      <div class="grid cols-2">
+        <section class="card reveal" aria-labelledby="current-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="current-title">Current default</h2><p class="card-sub">Only one default is kept at a time.</p></div></div>
+          <div data-slot="current"></div>
+        </section>
+        <section class="card reveal" aria-labelledby="choose-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="choose-title">Choose a default</h2><p class="card-sub">Saved Python files and uploaded ZIP projects</p></div></div>
+          <div class="list" data-slot="choices"></div>
+        </section>
+      </div>
+      <div class="notice spaced">${icon('alert')}<div><p>Setting a new default replaces the old one.</p><p>Deleting the default file clears it automatically.</p></div></div>`;
+
+    return {
+      paint() {
+        const info = state.defaultInfo;
+        if (info === undefined) {
+          paintSlot(root, 'current', skeletonRows(1));
+        } else if (!info) {
+          paintSlot(root, 'current', emptyState('star', 'No default set', 'Choose one from the list to start it automatically.'));
+        } else {
+          const running = runForName(info.name);
+          const isProject = info.kind === 'project';
+          paintSlot(root, 'current', `<div class="default-row">
+            <div class="item-icon ${isProject ? 'zip' : 'py'}">${icon(isProject ? 'package' : 'file')}</div>
+            <div class="item-main">
+              <div class="item-title">${esc(info.name)}</div>
+              <div class="item-meta">${isProject ? 'ZIP project' : 'Python file'} · ${running ? 'Running' : 'Not running'}</div>
+            </div>
+            <div class="item-actions">
+              ${running ? '' : `<button type="button" class="btn btn-sm btn-primary" data-action="start-default">${icon('play')}Start now</button>`}
+              <button type="button" class="btn btn-sm btn-danger" data-action="clear-default">${icon('x')}Clear</button>
+            </div>
+          </div>`);
+        }
+
+        if (!state.files || !state.projects) {
+          paintSlot(root, 'choices', skeletonRows(3));
+          return;
+        }
+        const choices = [
+          ...state.projects.map((project) => ({ name: project.name, kind: 'project', entry: project.entry })),
+          ...state.files.filter((file) => kindOf(file.name) === 'py').map((file) => ({ name: file.name, kind: 'file' }))
+        ];
+        paintSlot(root, 'choices', choices.length
+          ? choices.map((choice) => {
+            const attr = esc(choice.name);
+            const isCurrent = Boolean(info) && info.name === choice.name;
+            const note = choice.kind === 'project'
+              ? (choice.entry ? `ZIP project · ${choice.entry}` : 'ZIP project · no entry file')
+              : 'Python file';
+            return `<div class="item">
+              <div class="item-icon ${choice.kind === 'project' ? 'zip' : 'py'}">${icon(choice.kind === 'project' ? 'package' : 'file')}</div>
+              <div class="item-main"><div class="item-title">${attr}</div><div class="item-meta">${esc(note)}</div></div>
+              <div class="item-actions">${isCurrent
+                ? badge('Current', 'purple')
+                : `<button type="button" class="btn btn-sm" data-action="set-default" data-name="${attr}">Set default</button>`}</div>
+            </div>`;
+          }).join('')
+          : emptyState('star', 'Nothing to choose', 'Upload a .py file or a ZIP project first.'));
+      }
+    };
+  }
+
+  function mountAccount(root) {
+    const user = state.user || { username: '', email: '', fullName: '' };
+    root.innerHTML = `${pageHead({
+      eyebrow: 'Account',
+      title: 'Profile & Settings',
+      subtitle: 'Your profile, security, sessions and how this browser is connected to the ADI server.'
+    })}
+      <div class="grid cols-2">
+        <section class="card reveal" aria-labelledby="profile-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="profile-title">Profile</h2><p class="card-sub">Signed in as <span class="mono">${esc(user.username)}</span></p></div></div>
+          <form class="form-grid" data-form="profile" novalidate>
+            <div class="field">
+              <label class="label" for="profileName">Full name</label>
+              <input id="profileName" name="fullName" class="input" type="text" maxlength="80" autocomplete="name" value="${esc(user.fullName)}" required>
+              <p class="field-error" data-error="fullName" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="profileEmail">Email address</label>
+              <input id="profileEmail" name="email" class="input" type="email" maxlength="254" autocomplete="email" value="${esc(user.email)}" required>
+              <p class="field-error" data-error="email" hidden></p>
+            </div>
+            <div class="form-foot"><button type="submit" class="btn btn-primary">Save profile</button></div>
+          </form>
+        </section>
+        <section class="card reveal" aria-labelledby="password-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="password-title">Change password</h2><p class="card-sub">Your other signed-in sessions are closed when you change it.</p></div></div>
+          <form class="form-grid" data-form="password" novalidate>
+            <div class="field">
+              <label class="label" for="accountCurrent">Current password</label>
+              <input id="accountCurrent" name="current" class="input" type="password" autocomplete="current-password" required>
+              <p class="field-error" data-error="current" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="accountNew">New password</label>
+              <input id="accountNew" name="newPassword" class="input" type="password" maxlength="128" autocomplete="new-password" required>
+              <p class="field-error" data-error="newPassword" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="accountConfirm">Confirm new password</label>
+              <input id="accountConfirm" name="confirmPassword" class="input" type="password" maxlength="128" autocomplete="new-password" required>
+              <p class="field-error" data-error="confirmPassword" hidden></p>
+            </div>
+            <div class="form-foot"><button type="submit" class="btn btn-primary">Update password</button></div>
+          </form>
+        </section>
+        <section class="card reveal spaced" aria-labelledby="session-title">
+          <div class="card-head">
+            <div class="stat-icon" aria-hidden="true">${icon('shield')}</div>
+            <div class="grow"><h2 class="card-title" id="session-title">Session management</h2><p class="card-sub">Sessions expire automatically after inactivity</p></div>
+          </div>
+          <div class="kv">${kvRow('This browser', badge('Signed in', 'live'))}</div>
+          <p class="body-text spaced">Signing out ends the session on this browser. Changing your password also closes every other session.</p>
+          <div class="btn-row"><button type="button" class="btn btn-danger" data-action="sign-out">${icon('power')}Sign out</button></div>
+        </section>
+        <section class="card reveal spaced" aria-labelledby="operator-title">
+          <div class="card-head">
+            <div class="stat-icon" aria-hidden="true">${icon('user')}</div>
+            <div class="grow"><h2 class="card-title" id="operator-title">Your workspace</h2><p class="card-sub">Private to this account</p></div>
+          </div>
+          <p class="body-text">Your files, projects, running processes and default belong to this account only. Other accounts cannot list, view or control them.</p>
+          <div class="spaced" data-slot="access"></div>
+        </section>
+        <section class="card reveal spaced" aria-labelledby="pref-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="pref-title">Preferences</h2><p class="card-sub">Kept for this page session</p></div></div>
+          <div class="pref-list" data-slot="prefs"></div>
+        </section>
+        <section class="card reveal spaced" aria-labelledby="conn-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="conn-title">Connection</h2><p class="card-sub">Measured from this browser</p></div></div>
+          <div class="kv" data-slot="connection"></div>
+        </section>
+        <section class="card reveal spaced" aria-labelledby="storage-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="storage-title">Storage</h2><p class="card-sub">What your account currently holds</p></div></div>
+          <div class="kv" data-slot="storage"></div>
+        </section>
+        <section class="card reveal spaced" aria-labelledby="danger-title">
+          <div class="card-head"><div class="grow"><h2 class="card-title" id="danger-title">Stop everything</h2><p class="card-sub">Stops every running script and hosted project.</p></div></div>
+          <button type="button" class="btn btn-danger" data-action="stop-all">${icon('stop')}Stop all scripts</button>
+        </section>
+      </div>`;
+
+    return {
+      paint() {
+        paintSlot(root, 'access', state.localOnly
+          ? `<div class="notice danger">${icon('alert')}<div><p>The server rejected the last change request. Reload the page and try again.</p></div></div>`
+          : `<div class="notice">${icon('shield')}<div><p>No control requests have been rejected from this browser.</p></div></div>`);
+        const online = state.online === true ? badge('Online', 'live') : state.online === false ? badge('Offline', 'danger') : badge('Connecting');
+        paintSlot(root, 'connection', [
+          kvRow('Server', esc(location.host)),
+          kvRow('Status', online),
+          kvRow('Round trip', state.latencyMs === null ? '—' : `${state.latencyMs} ms`),
+          kvRow('Last sync', state.lastSync ? esc(fmtClock(state.lastSync)) : '—'),
+          kvRow('Update interval', `${POLL_INTERVAL_MS / 1000} s`)
+        ].join(''));
+        paintSlot(root, 'prefs', [
+          prefRowHtml('autoRun', 'Auto-run after upload', 'Run uploaded .py files and host uploaded ZIP projects right away.'),
+          prefRowHtml('autoStart', 'Start default and bot on open', 'Applies the next time this dashboard loads.')
+        ].join(''));
+        const total = state.files ? state.files.reduce((sum, file) => sum + file.size, 0) : 0;
+        paintSlot(root, 'storage', [
+          kvRow('Saved files', state.files ? String(state.files.length) : '—'),
+          kvRow('Total size', fmtBytes(total)),
+          kvRow('ZIP projects', state.projects ? String(state.projects.length) : '—'),
+          kvRow('Default', state.defaultInfo ? esc(state.defaultInfo.name) : 'None')
+        ].join(''));
+      }
+    };
+  }
+
+  /* ---------- Forms ---------- */
+  async function submitCommand(form) {
+    const input = form.elements.command;
+    const raw = input.value;
+    input.value = '';
+    await executeCommand(raw);
+  }
+
+  async function submitStdin(form) {
+    const input = form.elements.text;
+    const run = state.runs.get(state.selectedPid);
+    if (!run || run.done) {
+      toast('Select a running script first.', 'info');
+      return;
+    }
+    const text = input.value;
+    try {
+      await sendToRun(run, text);
+      input.value = '';
+    } catch (err) {
+      reportError(err);
+    }
+  }
+
+
+  const FORMS = {
+    command: submitCommand,
+    stdin: submitStdin,
+    login: submitLogin,
+    signup: submitSignup,
+    forgot: submitForgot,
+    reset: submitReset,
+    profile: submitProfile,
+    password: submitPassword
+  };
+
+  /* ---------- Click actions ---------- */
+  const ACTIONS = {
+    'auth-tab': (el) => showAuthPanel(el.dataset.tab),
+    'open-auth': (el) => showAuthView(el.dataset.tab),
+    'back-home': () => showLanding(),
+    'toggle-password': (el) => togglePasswordVisibility(el),
+    'sign-out': () => signOut(),
+    'start-session': () => startSession(),
+    'stop-session': () => stopSession(),
+    'start-default': () => startDefault(false),
+    'clear-default': () => clearDefault(),
+    'set-default': (el) => setDefault(el.dataset.name),
+    'toggle-default': (el) => (defaultMatches(el.dataset.name) ? clearDefault() : setDefault(el.dataset.name)),
+    'pick-files': () => $('#fileInput').click(),
+    'pick-zip': () => $('#zipInput').click(),
+    'refresh-files': () => loadFiles(false),
+    'toggle-menu': (el) => {
+      const menu = el.parentElement.querySelector('.menu');
+      const opening = menu.hidden;
+      closeMenus();
+      if (!opening) return;
+
+      // Move the menu to body so cards/scroll containers cannot clip it.
+      menu._yashOrigin = menu.parentNode;
+      menu._yashNext = menu.nextSibling;
+      menu._yashButton = el;
+      document.body.appendChild(menu);
+      menu.classList.add('menu-portal');
+      menu.hidden = false;
+      el.setAttribute('aria-expanded', 'true');
+
+      const rect = el.getBoundingClientRect();
+      const margin = 12;
+      const nav = document.querySelector('.bottom-nav');
+      const navTop = nav && getComputedStyle(nav).display !== 'none'
+        ? nav.getBoundingClientRect().top : window.innerHeight - margin;
+      const safeBottom = Math.max(margin, navTop - 10);
+      const menuRect = menu.getBoundingClientRect();
+      const width = Math.min(menuRect.width || 220, window.innerWidth - margin * 2);
+      const left = Math.max(margin, Math.min(rect.right - width, window.innerWidth - width - margin));
+      const below = safeBottom - (rect.bottom + 8);
+      const above = rect.top - 8 - margin;
+      let top = below >= Math.min(menuRect.height, 180)
+        ? rect.bottom + 8
+        : Math.max(margin, rect.top - menuRect.height - 8);
+      top = Math.min(top, safeBottom - Math.min(menuRect.height, safeBottom - margin));
+      top = Math.max(margin, top);
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+      menu.style.width = `${width}px`;
+    },
+    'preview-file': (el) => previewFile(el.dataset.name),
+    'delete-file': (el) => deleteFileWithConfirm(el.dataset.name),
+    'run-file': async (el) => {
+      await runScript(el.dataset.name);
+      location.hash = '#runner';
+    },
+    'host-project': async (el) => {
+      await hostProject(el.dataset.name);
+      location.hash = '#runner';
+    },
+    'select-run': (el) => {
+      state.selectedPid = el.dataset.pid;
+      requestPaint();
+    },
+    'open-run': (el) => {
+      state.selectedPid = el.dataset.pid;
+      location.hash = '#runner';
+    },
+    'kill-pid': (el) => killPid(el.dataset.pid),
+    'stop-selected': () => (state.selectedPid ? killPid(state.selectedPid) : undefined),
+    'start-selected': async () => {
+      const run = state.selectedPid ? state.runs.get(state.selectedPid) : null;
+      if (!run) { toast('Select a saved script first.', 'info'); return; }
+      if (!run.done) { toast('This script is already running.', 'info'); return; }
+      await runScript(run.name);
+      requestPaint();
+    },
+    'stop-all': () => stopAllWithConfirm(),
+    'refresh-now': () => refreshNow(),
+    'toggle-pref': (el) => {
+      const key = el.dataset.key;
+      if (key !== 'autoRun' && key !== 'autoStart') return;
+      state[key] = !state[key];
+      requestPaint();
+    },
+    'term-clear': () => activeView?.clearLog?.(),
+    'term-run': (el) => executeCommand(el.dataset.cmd),
+    'jump-latest': () => {
+      const log = $('#view [data-log]');
+      if (log) log.scrollTop = log.scrollHeight;
+    },
+    'toggle-collapse': () => setCollapsed(!state.collapsed),
+    'open-menu': () => setSidebar(true)
+  };
+
+  function closeMenus() {
+    $$('.menu:not([hidden])').forEach((menu) => {
+      menu.hidden = true;
+      menu._yashButton?.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('menu-portal');
+      menu.style.removeProperty('left');
+      menu.style.removeProperty('top');
+      menu.style.removeProperty('width');
+      if (menu._yashOrigin) {
+        const origin = menu._yashOrigin;
+        const next = menu._yashNext;
+        if (next && next.parentNode === origin) origin.insertBefore(menu, next);
+        else origin.appendChild(menu);
+        delete menu._yashOrigin;
+        delete menu._yashNext;
+        delete menu._yashButton;
+      }
+    });
+  }
+
+  async function onDocumentClick(event) {
+    const target = event.target instanceof Element ? event.target : null;
+    const el = target?.closest('[data-action]') || null;
+
+    // A menu toggle is a local UI operation: do not run it through runAction(),
+    // which temporarily disables the button and triggers a dashboard repaint.
+    // On mobile that repaint could close the menu before it became visible.
+    if (el?.dataset.action === 'toggle-menu') {
+      event.preventDefault();
+      event.stopPropagation();
+      if (el.disabled) return;
+      const action = ACTIONS['toggle-menu'];
+      if (action) action(el);
+      return;
+    }
+
+    // Keep a menu open when the user taps one of its items; its own action
+    // will run below. Taps elsewhere close any currently open menus.
+    if (!target?.closest('.menu-wrap, .menu')) closeMenus();
+    if (!el || el.disabled || el.classList.contains('is-busy')) return;
+    const action = ACTIONS[el.dataset.action];
+    if (!action) return;
+    event.preventDefault();
+    await runAction(el, () => action(el));
+  }
+
+  function onDocumentSubmit(event) {
+    const form = event.target;
+    const handler = form instanceof HTMLFormElement ? FORMS[form.dataset.form] : undefined;
+    if (!handler) return;
+    event.preventDefault();
+    handler(form);
+  }
+
+  function onDragOver(event) {
+    event.preventDefault();
+    const zone = event.target instanceof Element ? event.target.closest('[data-dropzone]') : null;
+    $$('[data-dropzone].dragover').forEach((el) => {
+      if (el !== zone) el.classList.remove('dragover');
+    });
+    zone?.classList.add('dragover');
+  }
+
+  function onDragLeave(event) {
+    if (!(event.target instanceof Element)) return;
+    event.target.closest('[data-dropzone]')?.classList.remove('dragover');
+  }
+
+  function onDrop(event) {
+    event.preventDefault();
+    $$('[data-dropzone].dragover').forEach((el) => el.classList.remove('dragover'));
+    const zone = event.target instanceof Element ? event.target.closest('[data-dropzone]') : null;
+    if (!zone) {
+      toast('Drop files onto an upload area.', 'info');
+      return;
+    }
+    handleUploads(event.dataTransfer?.files);
+  }
+
+  function handleFileInput(input) {
+    handleUploads(input.files);
+    input.value = '';
+  }
+
+  /* ---------- Sidebar and navigation ---------- */
+  const desktopQuery = window.matchMedia('(min-width: 1024px)');
+
+  function setSidebar(open) {
+    const sidebar = $('#sidebar');
+    sidebar.classList.toggle('open', open);
+    sidebar.inert = !open && !desktopQuery.matches;
+    $('#scrim').classList.toggle('show', open);
+    $('#menuBtn').setAttribute('aria-expanded', String(open));
+  }
+
+  function setCollapsed(collapsed) {
+    state.collapsed = collapsed;
+    $('#appShell').classList.toggle('collapsed', collapsed);
+    const button = $('#collapseBtn');
+    button.setAttribute('aria-expanded', String(!collapsed));
+    button.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    button.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+  }
+
+  function renderNav() {
+    let section = '';
+    const markup = ROUTES.map((route) => {
+      const heading = route.section !== section ? `<p class="nav-group">${esc(route.section)}</p>` : '';
+      section = route.section;
+      const count = route.id === 'processes' ? '<span class="nav-count" data-nav-count="processes" hidden>0</span>' : '';
+      return `${heading}<a class="nav-link" href="#${route.id}" data-route="${route.id}">${icon(route.icon)}<span class="nav-label">${esc(route.label)}</span>${count}</a>`;
+    });
+    $('#nav').innerHTML = markup.join('');
+  }
+
+  const VIEWS = {
+    overview: mountOverview,
+    files: mountFiles,
+    runner: mountRunner,
+    terminal: mountTerminal,
+    zip: mountZip,
+    processes: mountProcesses,
+    default: mountDefault,
+    account: mountAccount
+  };
+
+  function currentRouteId() {
+    const id = location.hash.replace('#', '');
+    return Object.prototype.hasOwnProperty.call(VIEWS, id) ? id : 'overview';
+  }
+
+  function navigate() {
+    if (!state.user) return;
+    const id = currentRouteId();
+    const route = ROUTES.find((item) => item.id === id);
+    const root = $('#view');
+    closeMenus();
+    activeView = null;
+    activeRouteId = id;
+    root.replaceChildren();
+    activeView = VIEWS[id](root);
+    activeView.paint?.();
+    $$('[data-route]').forEach((link) => {
+      if (link.dataset.route === id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    $('#topSection').textContent = route.section;
+    $('#topTitle').textContent = route.label;
+    document.title = `${route.label} · ADI Hosting`;
+    setSidebar(false);
+    root.querySelector('.page-title')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }
+
+  function bindGlobalEvents() {
+    document.addEventListener('click', onDocumentClick);
+    window.addEventListener('resize', closeMenus, { passive: true });
+    window.addEventListener('scroll', closeMenus, { passive: true, capture: true });
+    document.addEventListener('submit', onDocumentSubmit);
+    document.addEventListener('dragover', onDragOver);
+    document.addEventListener('dragleave', onDragLeave);
+    document.addEventListener('drop', onDrop);
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      closeMenus();
+      setSidebar(false);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshNow();
+    });
+    $('#fileInput').addEventListener('change', (event) => handleFileInput(event.target));
+    $('#zipInput').addEventListener('change', (event) => handleFileInput(event.target));
+    $('#menuBtn').addEventListener('click', () => {
+      setSidebar(!$('#sidebar').classList.contains('open'));
+    });
+    $('#scrim').addEventListener('click', () => setSidebar(false));
+    desktopQuery.addEventListener('change', () => setSidebar($('#sidebar').classList.contains('open')));
+    window.addEventListener('hashchange', navigate);
+  }
+
+  /* ---------- Accounts and public pages ---------- */
+  const AUTH_COPY = {
+    login: { title: 'Welcome back', sub: 'Sign in to manage your files and projects.' },
+    signup: { title: 'Create your account', sub: 'Your files and projects stay private to your account.' },
+    forgot: { title: 'Forgot password', sub: 'Ask for a reset code, then choose a new password.' },
+    reset: { title: 'Reset password', sub: 'Enter the code shown in the ADI server console and choose a new password.' }
+  };
+  const STRENGTH_LABELS = ['Too short', 'Weak', 'Fair', 'Good', 'Strong'];
+  const USERNAME_PATTERN = /^[A-Za-z][A-Za-z0-9_.-]{2,23}$/;
+  const EMAIL_PATTERN = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,24}$/;
+  const formField = (form, name) => form.elements[name];
+
+  function resetClientState() {
+    signatures.clear();
+    Object.assign(state, {
+      files: null, projects: null, defaultInfo: undefined, procs: null, system: null,
+      history: { cpu: [], memory: [] }, runs: new Map(), feed: [], selectedPid: null,
+      session: 'idle', online: null, latencyMs: null, lastSync: null, fileQuery: '', fileSort: 'name', pollTick: 0
+    });
+  }
+
+  function showAuthMessage(text, isError = false) {
+    const box = $('#authMessage');
+    box.textContent = text;
+    box.classList.toggle('error', isError);
+    box.hidden = !text;
+  }
+
+  function showAuthPanel(name) {
+    const copy = AUTH_COPY[name] || AUTH_COPY.login;
+    for (const panel of Object.keys(AUTH_COPY)) {
+      $(`#panel-${panel}`).hidden = panel !== name;
+    }
+    $('#authTitle').textContent = copy.title;
+    $('#authSub').textContent = copy.sub;
+    $('#authTabs').hidden = name !== 'login' && name !== 'signup';
+    $('#tab-login').setAttribute('aria-selected', String(name === 'login'));
+    $('#tab-signup').setAttribute('aria-selected', String(name === 'signup'));
+    showAuthMessage('');
+  }
+
+  function setFieldError(form, name, message) {
+    const el = form.querySelector(`[data-error="${name}"]`);
+    const input = form.elements[name];
+    if (el) {
+      el.textContent = message || '';
+      el.hidden = !message;
+    }
+    if (input) {
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function clearFieldErrors(form) {
+    $$('[data-error]', form).forEach((el) => setFieldError(form, el.dataset.error, ''));
+  }
+
+  function resetAuthForms() {
+    $$('#authView form').forEach((form) => {
+      form.reset();
+      clearFieldErrors(form);
+    });
+    renderStrength('');
+  }
+
+  function togglePasswordVisibility(button) {
+    const input = document.getElementById(button.dataset.target);
+    if (!input) return;
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(reveal));
+    button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+    button.title = reveal ? 'Hide password' : 'Show password';
+  }
+
+  function passwordProblem(password) {
+    if (password.length < 8 || password.length > 128) return 'Use 8 to 128 characters.';
+    if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return 'Include at least one letter and one number.';
+    return '';
+  }
+
+  function signupProblem(values) {
+    if (!values.fullName) return ['fullName', 'Enter your full name.'];
+    if (!USERNAME_PATTERN.test(values.username)) {
+      return ['username', 'Use 3 to 24 characters: start with a letter, then letters, numbers, dot, dash or underscore.'];
+    }
+    if (!EMAIL_PATTERN.test(values.email)) return ['email', 'Enter a valid email address.'];
+    const problem = passwordProblem(values.password);
+    if (problem) return ['password', problem];
+    if (values.confirmPassword !== values.password) return ['confirmPassword', 'Passwords do not match.'];
+    if (!values.terms) return ['terms', 'Please accept the terms and conditions.'];
+    return null;
+  }
+
+  function passwordLevel(password) {
+    if (!password || password.length < 8) return 0;
+    let points = 1;
+    if (password.length >= 12) points += 1;
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) points += 1;
+    if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) points += 1;
+    return Math.min(4, points);
+  }
+
+  function renderStrength(password) {
+    const level = passwordLevel(password);
+    $('#strengthFill').style.width = `${level * 25}%`;
+    $('#strengthFill').style.background = level >= 3 ? 'linear-gradient(90deg,#34D399,#3987FF)' : 'var(--grad)';
+    $('#strengthLabel').textContent = password ? STRENGTH_LABELS[level] : 'Use 8+ characters with letters and numbers.';
+  }
+
+  function renderUserChip() {
+    const chip = $('#userChip');
+    chip.hidden = !state.user;
+    if (!state.user) return;
+    $('#userInitial').textContent = state.user.username.charAt(0).toUpperCase();
+    $('#userName').textContent = state.user.username;
+    $('#userEmail').textContent = state.user.email;
+  }
+
+  function showLanding() {
+    resetClientState();
+    state.user = null;
+    state.csrf = null;
+    clearTimeout(pollTimer);
+    closeMenus();
+    setSidebar(false);
+    $('#appShell').hidden = true;
+    $('#authView').hidden = true;
+    $('#landing').hidden = false;
+    document.title = 'ADI Hosting · Premium Cloud Hosting Platform';
+    window.scrollTo({ top: 0 });
+  }
+
+  function showAuthView(tab = 'login', message = '', isError = false) {
+    $('#appShell').hidden = true;
+    $('#landing').hidden = true;
+    $('#authView').hidden = false;
+    resetAuthForms();
+    showAuthPanel(tab);
+    showAuthMessage(message, isError);
+    document.title = 'Sign in · ADI Hosting';
+    window.scrollTo({ top: 0 });
+    $('#authTitle').focus({ preventScroll: true });
+  }
+
+  function enterApp(user, csrfToken) {
+    state.user = user;
+    state.csrf = csrfToken;
+    resetAuthForms();
+    $('#landing').hidden = true;
+    $('#authView').hidden = true;
+    $('#appShell').hidden = false;
+    renderUserChip();
+    startDashboard();
+  }
+
+  function sessionExpired() {
+    if (!state.user) return;
+    clearTimeout(pollTimer);
+    state.user = null;
+    state.csrf = null;
+    resetClientState();
+    showAuthView('login', 'Your session ended. Sign in again to continue.', true);
+  }
+
+  async function signOut() {
+    try {
+      await api('/api/auth/logout', { method: 'POST', quiet: true });
+    } catch {
+      // The local session ends either way; the server session also expires on its own.
+    }
+    showLanding();
+    toast('You have been signed out.', 'success');
+  }
+
+  async function authRequest(form, task) {
+    const submit = form.querySelector('[data-submit]');
+    showAuthMessage('');
+    setBusy(submit, true);
+    try {
+      await task();
+    } catch (err) {
+      showAuthMessage(err.message || 'Something went wrong.', true);
+    } finally {
+      setBusy(submit, false);
+    }
+  }
+
+  async function submitLogin(form) {
+    const identifier = formField(form, 'identifier').value.trim();
+    const password = formField(form, 'password').value;
+    const remember = formField(form, 'remember').checked;
+    if (!identifier || !password) {
+      showAuthMessage('Enter your email or username and password.', true);
+      return;
+    }
+    await authRequest(form, async () => {
+      const data = await api('/api/auth/login', {
+        method: 'POST', body: { identifier, password, remember }, quiet: true
+      });
+      enterApp(data.user, data.csrfToken);
+    });
+  }
+
+  async function submitSignup(form) {
+    const values = {
+      fullName: formField(form, 'fullName').value.trim(),
+      username: formField(form, 'username').value.trim(),
+      email: formField(form, 'email').value.trim().toLowerCase(),
+      password: formField(form, 'password').value,
+      confirmPassword: formField(form, 'confirmPassword').value,
+      terms: formField(form, 'terms').checked
+    };
+    clearFieldErrors(form);
+    const problem = signupProblem(values);
+    if (problem) {
+      setFieldError(form, problem[0], problem[1]);
+      formField(form, problem[0])?.focus();
+      return;
+    }
+    await authRequest(form, async () => {
+      const data = await api('/api/auth/signup', { method: 'POST', body: values, quiet: true });
+      enterApp(data.user, data.csrfToken);
+    });
+  }
+
+  async function submitForgot(form) {
+    const identifier = formField(form, 'identifier').value.trim();
+    if (!identifier) {
+      showAuthMessage('Enter your email or username.', true);
+      return;
+    }
+    await authRequest(form, async () => {
+      const data = await api('/api/auth/forgot', { method: 'POST', body: { identifier }, quiet: true });
+      formField($('#panel-reset'), 'identifier').value = identifier;
+      showAuthPanel('reset');
+      showAuthMessage(data.message);
+    });
+  }
+
+  async function submitReset(form) {
+    const identifier = formField(form, 'identifier').value.trim();
+    const code = formField(form, 'code').value.trim();
+    const password = formField(form, 'password').value;
+    const confirm = formField(form, 'confirmPassword').value;
+    if (!identifier || !code) {
+      showAuthMessage('Enter your username or email and the reset code.', true);
+      return;
+    }
+    const problem = passwordProblem(password);
+    if (problem) {
+      showAuthMessage(problem, true);
+      return;
+    }
+    if (confirm !== password) {
+      showAuthMessage('Passwords do not match.', true);
+      return;
+    }
+    await authRequest(form, async () => {
+      await api('/api/auth/reset', { method: 'POST', body: { identifier, code, password }, quiet: true });
+      form.reset();
+      showAuthPanel('login');
+      showAuthMessage('Password updated. Sign in with your new password.');
+    });
+  }
+
+  async function submitProfile(form) {
+    const submit = form.querySelector('button[type="submit"]');
+    const fullName = formField(form, 'fullName').value.trim();
+    const email = formField(form, 'email').value.trim().toLowerCase();
+    clearFieldErrors(form);
+    if (!fullName) {
+      setFieldError(form, 'fullName', 'Enter your full name.');
+      return;
+    }
+    if (!EMAIL_PATTERN.test(email)) {
+      setFieldError(form, 'email', 'Enter a valid email address.');
+      return;
+    }
+    await runAction(submit, async () => {
+      const data = await api('/api/auth/profile', { method: 'POST', body: { fullName, email } });
+      state.user = data.user;
+      renderUserChip();
+      requestPaint();
+      toast('Profile saved.', 'success');
+    });
+  }
+
+  async function submitPassword(form) {
+    const submit = form.querySelector('button[type="submit"]');
+    const current = formField(form, 'current').value;
+    const newPassword = formField(form, 'newPassword').value;
+    const confirm = formField(form, 'confirmPassword').value;
+    clearFieldErrors(form);
+    if (!current) {
+      setFieldError(form, 'current', 'Enter your current password.');
+      return;
+    }
+    const problem = passwordProblem(newPassword);
+    if (problem) {
+      setFieldError(form, 'newPassword', problem);
+      return;
+    }
+    if (confirm !== newPassword) {
+      setFieldError(form, 'confirmPassword', 'Passwords do not match.');
+      return;
+    }
+    await runAction(submit, async () => {
+      await api('/api/auth/password', { method: 'POST', body: { current, newPassword } });
+      form.reset();
+      toast('Password updated. Your other sessions were signed out.', 'success');
+    });
+  }
+
+  function bindAuthEvents() {
+    $('#authView').addEventListener('input', (event) => {
+      const target = event.target;
+      if (target.id === 'signupPassword') renderStrength(target.value);
+      if (target.form && target.name && target.form.querySelector(`[data-error="${target.name}"]`)) {
+        setFieldError(target.form, target.name, '');
+      }
+    });
+  }
+
+  async function startDashboard() {
+    const results = await Promise.allSettled([loadFiles(), loadProjects(), loadDefault(), loadProcs()]);
+    setOnline(results.some((result) => result.status === 'fulfilled'));
+    state.lastSync = Date.now();
+    navigate();
+    if (state.autoStart) startSession();
+    clearTimeout(pollTimer);
+    pollOnce();
+  }
+
+  /* ---------- Startup ---------- */
+  function decorateStaticIcons() {
+    $$('[data-icon]').forEach((el) => {
+      el.innerHTML = icon(el.dataset.icon);
+    });
+    $$('[data-brand-mark]').forEach((el) => {
+      el.innerHTML = BRAND_MARK;
+    });
+    $$('[data-feature-icon]').forEach((el) => {
+      el.innerHTML = icon(el.dataset.featureIcon);
+    });
+  }
+
+  async function init() {
+    decorateStaticIcons();
+    $('#menuBtn').innerHTML = icon('menu');
+    $('#previewClose').innerHTML = icon('x');
+    $('#logoutBtn').innerHTML = icon('log-out');
+    $('#collapseBtn').innerHTML = icon('chevrons-left');
+    renderNav();
+    bindGlobalEvents();
+    bindAuthEvents();
+    setSidebar(false);
+    renderConnection();
+    renderStrength('');
+
+    try {
+      const me = await api('/api/auth/me', { quiet: true });
+      enterApp(me.user, me.csrfToken);
+    } catch (err) {
+      showLanding();
+      if (err.status === 0) {
+        setOnline(false);
+        toast('Cannot reach the ADI server. Check that yash.py is running.', 'error');
+      } else if (location.hash === '#login' || location.hash === '#signup') {
+        showAuthView(location.hash.slice(1));
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
